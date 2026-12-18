@@ -240,11 +240,11 @@ const HeroCinematic = () => (
 
       <div className="rebuild-summary">
         <p>
-          Five fixes. One to two weeks. Lighthouse{" "}
+          Five fixes. Overnight. Lighthouse{" "}
           <em>32&nbsp;→&nbsp;100</em>.
         </p>
         <a href="#contact" className="btn">
-          Start your rebuild
+          Get your free demo
           <span className="arrow" aria-hidden="true">
             <ArrowGlyph />
           </span>
@@ -255,12 +255,12 @@ const HeroCinematic = () => (
 );
 
 const marqueeItems = [
-  "Mobile-first redesigns",
-  "WCAG 2.1 AA audits",
-  "Code-level remediation",
-  "Core Web Vitals tuning",
-  "Quarterly compliance reviews",
-  "Screen-reader testing",
+  "Free demo by the next morning",
+  "$100 a month, no upfront cost",
+  "Hosting and updates included",
+  "Built to WCAG 2.1 AA",
+  "No overlay widgets",
+  "Mobile-first rebuilds",
 ];
 
 export default function Home() {
@@ -289,13 +289,13 @@ export default function Home() {
 
           <div className="hero-bottom">
             <p className="hero-lede">
-              We modernize outdated small-business sites and bring them up to{" "}
-              <em className="serif italic">WCAG 2.1 AA</em> — so your visitors get a faster,
-              friendlier experience and you sleep easy on compliance.
+              Send us your current site. We&apos;ll rebuild it overnight, faster,
+              mobile-friendly and built to WCAG 2.1 AA, and send you a link to see it.
+              If you like it, it&apos;s $100 a month with no upfront cost.
             </p>
             <div className="hero-cta-stack">
               <a href="#contact" className="btn">
-                Start your upgrade
+                Get your free demo
                 <span className="arrow" aria-hidden="true">
                   <ArrowGlyph />
                 </span>
@@ -334,11 +334,11 @@ export default function Home() {
 
           <div className="services-head">
             <h2 className="display">
-              What we make is <em className="italic">built to connect.</em>
+              A rebuilt website, and the care to keep it working
             </h2>
             <p className="sub">
-              Two services, focused. We rebuild small-business sites the modern web demands,
-              and we make them accessible by default — not as an afterthought.
+              We rebuild outdated small-business sites for phones, speed and
+              accessibility, then host and look after them for one monthly price.
             </p>
           </div>
 
@@ -396,14 +396,14 @@ export default function Home() {
                 </div>
               </div>
               <h3>
-                Website <em className="italic">Redesign.</em>
+                Website redesign
               </h3>
               <p>
-                Modern, fast, mobile-first rebuilds for small businesses — built on a CMS
-                your team can actually use, tuned for Core Web Vitals.
+                We rebuild your site from what&apos;s already there: fast, mobile-first and
+                easy to call or book from. You see it before you pay anything.
               </p>
               <a href="#contact" className="card-link">
-                Start a redesign
+                Get your free demo
               </a>
             </article>
 
@@ -423,14 +423,14 @@ export default function Home() {
                 </div>
               </div>
               <h3>
-                ADA <em className="italic">Accessibility.</em>
+                ADA accessibility
               </h3>
               <p>
-                WCAG 2.1 AA audits, code-level remediation (no overlay widgets), and
-                quarterly check-ins — to widen your reach and reduce legal risk.
+                Every rebuild meets WCAG 2.1 AA in the code itself, with no overlay
+                widgets, and gets checked again as part of your monthly plan.
               </p>
-              <a href="#contact" className="card-link">
-                Start your upgrade
+              <a href="/audit" className="card-link">
+                Check your site’s score
               </a>
             </article>
           </div>
@@ -476,7 +476,7 @@ export default function Home() {
           </div>
 
           <div className="cut-reveal">
-            <span className="cut-reveal-eyebrow">WCAG 2.1 AA · Conformant</span>
+            <span className="cut-reveal-eyebrow">Built to WCAG 2.1 AA</span>
             <span className="cut-reveal-big">
               We make it <em>true.</em>
             </span>
@@ -494,7 +494,7 @@ export default function Home() {
 
           <div className="why-head">
             <h2 className="display">
-              Accessibility isn&apos;t a checkbox. It&apos;s <em className="italic">growth.</em>
+              Accessibility isn&apos;t a checkbox, it&apos;s more of your customers
             </h2>
           </div>
 
@@ -540,7 +540,7 @@ export default function Home() {
           </div>
           <div className="audit-head">
             <h2 className="display">
-              Run a free <em className="italic">audit</em> on your site.
+              Run a free audit on your site
             </h2>
             <p className="sub">
               Drop in your URL — we pull live accessibility, performance, best-practices,
@@ -572,9 +572,9 @@ export default function Home() {
       <section className="clients" id="clients">
         <div className="wrap">
           <div className="clients-head">
-            <span className="eyebrow">Trusted by</span>
+            <span className="eyebrow">Recent rebuilds</span>
             <h2 className="display">
-              Small businesses, <em className="italic">big results.</em>
+              Local businesses we&apos;ve rebuilt
             </h2>
           </div>
 
@@ -635,11 +635,11 @@ export default function Home() {
 
           <div className="process-head">
             <h2 className="display">
-              A simple, three-step path from <em className="italic">audit to launch.</em>
+              From your current site to a new one overnight
             </h2>
             <p className="sub">
-              No bloated discovery decks. No 6-month timelines. We move fast, keep you in
-              the loop, and ship.
+              No discovery decks and no long timelines. You send a link, we send back a
+              working version of your new site.
             </p>
           </div>
 
@@ -647,31 +647,31 @@ export default function Home() {
             <div className="process-step">
               <span className="num">— 01</span>
               <h3>
-                Audit <em>&amp; Discover</em>
+                Send your site
               </h3>
               <p>
-                A free site review covering accessibility, performance, design, and SEO —
-                delivered as a clear written report within five business days.
+                Fill out the form with your current website. It takes a minute and
+                there&apos;s nothing to pay.
               </p>
             </div>
             <div className="process-step">
               <span className="num">— 02</span>
               <h3>
-                Redesign <em>&amp; Remediate</em>
+                See your demo
               </h3>
               <p>
-                We rebuild what needs rebuilding and fix what needs fixing — collaborating
-                with you in weekly check-ins, never month-long silences.
+                We rebuild it overnight and send you a link to the new version by the next
+                morning. Tell us anything you&apos;d change.
               </p>
             </div>
             <div className="process-step">
               <span className="num">— 03</span>
               <h3>
-                Launch <em>&amp; Maintain</em>
+                Go live
               </h3>
               <p>
-                We handle deployment, post-launch monitoring, and quarterly compliance
-                reviews so your site stays sharp as standards evolve.
+                Keep it for $100 a month on a 12-month plan, with hosting, updates and
+                accessibility checks included. No upfront cost.
               </p>
             </div>
           </div>
@@ -689,7 +689,7 @@ export default function Home() {
 
           <div className="local-pages-head">
             <h2 className="display">
-              Local pages, <em className="italic">by industry & city.</em>
+              Local pages by industry and city
             </h2>
             <p className="sub">
               We&apos;re a Southern California studio. These pages cover the
@@ -735,20 +735,19 @@ export default function Home() {
           </div>
           <div className="faq-head">
             <h2 className="display">
-              The things <em className="italic">people ask</em> before we start.
+              Questions people ask before we start
             </h2>
           </div>
           <div className="faq-list">
             <details className="faq-item">
               <summary>
-                <span>How long does a redesign take?</span>
+                <span>How long does it take?</span>
                 <span className="faq-icon" aria-hidden="true" />
               </summary>
               <div className="faq-answer">
                 <p>
-                  Most small-business redesigns ship in 1–2 weeks from kickoff. We work in
-                  daily check-ins so you see progress every day — not a black box for
-                  weeks on end.
+                  You get a link to your rebuilt site by the next morning after you send
+                  it. Once you say go, it can be live the same week.
                 </p>
               </div>
             </details>
@@ -759,10 +758,9 @@ export default function Home() {
               </summary>
               <div className="faq-answer">
                 <p>
-                  The audit is free. Engagements are fixed-scope, fixed-price — we send
-                  a written quote tied to a defined deliverable list, never an open
-                  hourly rate. Tell us what you have and where you want to be, and
-                  we&apos;ll price it from there.
+                  The demo is free and comes with no obligation. If you keep the site,
+                  it&apos;s $100 a month on a 12-month plan, covering hosting, updates and
+                  accessibility checks. There&apos;s no upfront cost.
                 </p>
               </div>
             </details>
@@ -773,49 +771,60 @@ export default function Home() {
               </summary>
               <div className="faq-answer">
                 <p>
-                  Overlays don&apos;t fix the underlying code — they layer JavaScript on top.
-                  Courts have ruled that overlay-only sites are still inaccessible, and the
-                  vast majority of ADA lawsuits in 2024 named sites that used one. We
-                  remediate at the source so the site is genuinely usable, not just
-                  &ldquo;covered.&rdquo;
+                  Overlays don&apos;t fix the underlying code, they add a script on top,
+                  and sites that rely on them are still named in ADA lawsuits. We build
+                  accessibility into the code itself, so the site works for people using
+                  screen readers and keyboards.
                 </p>
               </div>
             </details>
             <details className="faq-item">
               <summary>
-                <span>Who owns the code and the site after launch?</span>
+                <span>Who owns the site?</span>
                 <span className="faq-icon" aria-hidden="true" />
               </summary>
               <div className="faq-answer">
                 <p>
-                  You do — fully. Code, content, hosting access, domain, analytics. We hand
-                  over a clean repo and walk your team through deploys. No vendor lock-in.
+                  WebCheer builds and hosts the site as part of your plan. If you want to
+                  own it outright, you can buy it any time for $1,500, minus $50 for every
+                  month you&apos;ve already paid.
                 </p>
               </div>
             </details>
             <details className="faq-item">
               <summary>
-                <span>Do you maintain the site after launch?</span>
+                <span>What&apos;s included each month?</span>
                 <span className="faq-icon" aria-hidden="true" />
               </summary>
               <div className="faq-answer">
                 <p>
-                  Optional quarterly compliance reviews keep your site aligned with WCAG as
-                  the standard evolves, plus a small monthly retainer for content tweaks if
-                  your team prefers to delegate. Both are opt-in — never required.
+                  Hosting, updates, accessibility checks, and up to 2 content changes a
+                  month, like new hours, photos or prices. Bigger changes are quoted
+                  separately.
                 </p>
               </div>
             </details>
             <details className="faq-item">
               <summary>
-                <span>What CMS or stack do you build on?</span>
+                <span>Do I need to manage anything?</span>
                 <span className="faq-icon" aria-hidden="true" />
               </summary>
               <div className="faq-answer">
                 <p>
-                  We default to Next.js with a friendly headless CMS your team can edit
-                  without touching code. If you&apos;re happily on Webflow, Shopify, or
-                  WordPress, we work with what you have — we don&apos;t force a migration.
+                  No. We host and run the site for you. When something changes, send us
+                  a text or email and we make the update.
+                </p>
+              </div>
+            </details>
+            <details className="faq-item">
+              <summary>
+                <span>Do you guarantee rankings or protect against lawsuits?</span>
+                <span className="faq-icon" aria-hidden="true" />
+              </summary>
+              <div className="faq-answer">
+                <p>
+                  No. We build fast, accessible sites, but nobody can honestly promise
+                  search rankings or protection from ADA lawsuits.
                 </p>
               </div>
             </details>
@@ -830,7 +839,8 @@ export default function Home() {
             Make your site work for <em className="accent">everyone.</em>
           </h2>
           <p className="cta-lede">
-            Drop your details — we&apos;ll reply within 1 business day with a plan and a quote.
+            Send us your current site. We&apos;ll email you a link to your rebuilt version
+            by the next morning, free to look at.
           </p>
           <div className="cta-form-wrap">
             <StartForm />

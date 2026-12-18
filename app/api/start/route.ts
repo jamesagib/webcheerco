@@ -16,9 +16,9 @@ export async function POST(req: NextRequest) {
   const message = typeof data?.message === "string" ? data.message.trim() : "";
   const source = typeof data?.source === "string" ? data.source.trim() : "";
 
-  if (!name || !email) {
+  if (!name || !email || !site) {
     return Response.json(
-      { error: "Name and email are required." },
+      { error: "Name, email and your current site are required." },
       { status: 400 }
     );
   }

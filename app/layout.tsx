@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://webcheer.co"),
   title: "WebCheer — Websites that work for everyone",
   description:
-    "WebCheer is a Southern California studio building modern, accessible websites for small businesses. Website redesigns and WCAG 2.1 AA accessibility — done right.",
+    "WebCheer rebuilds small-business websites overnight, free to see. Fast, mobile-friendly and built to WCAG 2.1 AA. Keep it for $100 a month with no upfront cost.",
   openGraph: {
     title: "WebCheer — Websites that work for everyone",
     description:

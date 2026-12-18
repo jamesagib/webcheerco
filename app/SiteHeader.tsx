@@ -71,9 +71,8 @@ export function SiteHeader({
             ))}
           </nav>
           <div className="nav-talk">
-            <span className="nav-talk-label">Talk with us</span>
             <Link href={contactHref} className="btn">
-              Start your upgrade
+              Get your free demo
               <span className="arrow" aria-hidden="true">
                 <ArrowGlyph />
               </span>
@@ -117,7 +116,7 @@ export function SiteHeader({
             jagib07@gmail.com
           </a>
           <Link href={contactHref} className="btn mobile-drawer-cta">
-            Start your upgrade
+            Get your free demo
             <span className="arrow" aria-hidden="true">
               <ArrowGlyph />
             </span>

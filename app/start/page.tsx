@@ -24,7 +24,7 @@ export default function StartPage() {
             The website upgrade you saw on Instagram — <em className="italic">now for yours.</em>
           </h1>
           <p className="start-lede">
-            We rebuild outdated small-business sites in 1–2 weeks. Modern, fast,
+            Send us your current site and we&apos;ll rebuild it overnight, free to see. Modern, fast,
             mobile-first — and accessible by default.
           </p>
         </section>
@@ -74,7 +74,8 @@ export default function StartPage() {
             Tell us about your <em className="italic">site.</em>
           </h2>
           <p className="start-form-lede">
-            Drop your details — we&apos;ll reply within 1 business day with a plan and a quote.
+            Send your current site. You&apos;ll get a link to your rebuilt version by the next
+            morning. Keep it for $100 a month with no upfront cost.
           </p>
           <StartForm />
         </section>

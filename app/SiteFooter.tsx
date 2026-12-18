@@ -6,7 +6,7 @@ export function SiteFooter() {
       <div className="wrap">
         <div className="foot-talk">
           <div className="foot-talk-left">
-            <span className="eyebrow">— The studio</span>
+            <span className="eyebrow">The studio</span>
             <p className="foot-statement">
               Modern, accessible websites for small businesses. Built in Southern
               California, for the <em>open web.</em>
@@ -28,17 +28,17 @@ export function SiteFooter() {
             >
               @webcheer.media
             </a>
-            <span className="foot-pill" aria-label="Currently booking summer 2026">
+            <span className="foot-pill">
               <span className="foot-pill-dot" aria-hidden="true" />
-              Booking · Summer 2026
+              Taking new sites now
             </span>
           </div>
         </div>
 
         <div className="foot-preamble" aria-hidden="true">
-          <span>SOUTHERN CALIFORNIA</span>
+          <span>Southern California</span>
           <span className="foot-preamble-rule" />
-          <span>WCAG 2.1 AA · Conformant</span>
+          <span>Built to WCAG 2.1 AA</span>
         </div>
 
         <div className="foot-wordmark" aria-hidden="true">

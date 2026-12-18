@@ -58,10 +58,10 @@ export function StartForm() {
   if (status === "ok") {
     return (
       <div className="start-form-ok">
-        <p className="start-form-ok-h">Got it — talk soon.</p>
+        <p className="start-form-ok-h">Got it, we&apos;re building your demo</p>
         <p className="start-form-ok-sub">
-          We&apos;ll reply within 1 business day from{" "}
-          <em className="italic">james@webcheer.co</em>.
+          You&apos;ll get a link to your new site by tomorrow morning from
+          james@webcheer.co.
         </p>
       </div>
     );
@@ -94,10 +94,11 @@ export function StartForm() {
       </label>
       <label className="start-field">
         <span>
-          Your current site <em>(optional)</em>
+          Your current site
         </span>
         <input
           type="text"
+          required
           value={site}
           onChange={(e) => setSite(e.target.value)}
           placeholder="yourbusiness.com"
@@ -107,7 +108,7 @@ export function StartForm() {
       </label>
       <label className="start-field">
         <span>
-          What do you want fixed? <em>(optional)</em>
+          Anything you want changed? <em>(optional)</em>
         </span>
         <textarea
           value={message}
@@ -121,7 +122,7 @@ export function StartForm() {
         className="btn start-submit"
         disabled={status === "loading"}
       >
-        {status === "loading" ? "Sending…" : "Send it"}
+        {status === "loading" ? "Sending…" : "Send my site"}
         <span className="arrow" aria-hidden="true">
           <ArrowGlyph />
         </span>
