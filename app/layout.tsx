@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Instrument_Serif } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const inter = Inter({
@@ -49,6 +50,7 @@ const jsonLd = {
       url: "https://webcheer.co",
       logo: "https://webcheer.co/assets/webcheer-logo.png",
       email: "jagib07@gmail.com",
+      telephone: "+1-714-299-9258",
       sameAs: ["https://instagram.com/webcheer.media"],
     },
     {
@@ -63,7 +65,10 @@ const jsonLd = {
       provider: { "@id": "https://webcheer.co/#org" },
       address: {
         "@type": "PostalAddress",
+        streetAddress: "4771 Granada Drive",
+        addressLocality: "Yorba Linda",
         addressRegion: "CA",
+        postalCode: "92886",
         addressCountry: "US",
       },
     },
@@ -83,6 +88,13 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
+        {/* GoHighLevel chat widget (WebCheer sub-account) */}
+        <Script
+          src="https://widgets.leadconnectorhq.com/loader.js"
+          data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
+          data-widget-id="6b259ad0cef989618155ae28"
+          strategy="lazyOnload"
+        />
       </body>
     </html>
   );

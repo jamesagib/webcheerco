@@ -1,3 +1,5 @@
+import { business, businessAddress } from "./business";
+
 export function SiteFooter() {
   return (
     <footer>
@@ -14,6 +16,10 @@ export function SiteFooter() {
             <a href="mailto:jagib07@gmail.com" className="foot-email">
               jagib07@gmail.com
             </a>
+            <span className="foot-contact">
+              <a href={business.phoneHref}>{business.phoneDisplay}</a>
+              <span>{businessAddress}</span>
+            </span>
             <a
               href="https://instagram.com/webcheer.media"
               target="_blank"
@@ -42,8 +48,9 @@ export function SiteFooter() {
         <div className="foot-bottom">
           <span>© 2026 WebCheer.</span>
           <span className="spacer" />
-          <a href="#">Privacy</a>
-          <a href="#">Accessibility</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+          <a href="/#why">Accessibility</a>
         </div>
       </div>
     </footer>
