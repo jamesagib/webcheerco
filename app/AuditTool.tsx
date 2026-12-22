@@ -201,7 +201,7 @@ export function AuditTool() {
 
           <div className="audit-result-cta">
             <p>Want a written report with code-level fixes?</p>
-            <a href="#contact" className="btn">
+            <a href="/#contact" className="btn">
               Get the full report
               <span className="arrow" aria-hidden="true">
                 <svg

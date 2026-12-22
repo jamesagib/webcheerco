@@ -112,8 +112,8 @@ export function SiteHeader({
           <Link href={contactHref}>Contact</Link>
         </nav>
         <div className="mobile-drawer-foot">
-          <a href="mailto:jagib07@gmail.com" className="mobile-drawer-email">
-            jagib07@gmail.com
+          <a href="mailto:james@webcheer.co" className="mobile-drawer-email">
+            james@webcheer.co
           </a>
           <Link href={contactHref} className="btn mobile-drawer-cta">
             Get your free demo
