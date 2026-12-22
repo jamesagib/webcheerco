@@ -13,8 +13,8 @@ export function SiteFooter() {
             </p>
           </div>
           <div className="foot-talk-right">
-            <a href="mailto:jagib07@gmail.com" className="foot-email">
-              jagib07@gmail.com
+            <a href="mailto:james@webcheer.co" className="foot-email">
+              james@webcheer.co
             </a>
             <span className="foot-contact">
               <a href={business.phoneHref}>{business.phoneDisplay}</a>
@@ -46,7 +46,7 @@ export function SiteFooter() {
         </div>
 
         <div className="foot-bottom">
-          <span>© 2026 WebCheer.</span>
+          <span>© WebCheer.</span>
           <span className="spacer" />
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
