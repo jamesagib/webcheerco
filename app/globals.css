@@ -4608,3 +4608,15 @@ footer {
 .legal-body a { color: var(--accent-ink); text-decoration: underline; }
 .foot-contact { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--ink-3); }
 .foot-contact a:hover { color: var(--ink); }
+
+/* ---------- LEGAL PAGES ---------- */
+.legal ul { list-style: disc; }
+.legal strong { color: var(--ink); font-weight: 600; }
+.legal blockquote {
+  margin: 0 0 16px;
+  padding: 4px 0 4px 18px;
+  border-left: 3px solid var(--line);
+  color: var(--ink);
+}
+.legal a { text-underline-offset: 3px; }
+.legal .legal-body { overflow-wrap: break-word; }
