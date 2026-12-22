@@ -1,104 +1,168 @@
 import type { Metadata } from "next";
-import { LegalPage } from "../LegalPage";
-import { business, businessAddress } from "../business";
+import Link from "next/link";
+import { LegalContact, LegalPage, Phone } from "../LegalPage";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — WebCheer",
-  description: "How WebCheer collects, uses and protects your information, including text messages.",
+  description: "What WebCheer collects, why, who handles it, and how to ask us to delete it.",
   alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="December 18, 2026">
+    <LegalPage title="Privacy Policy" dateLabel="Effective date:">
       <p>
-        This policy explains how {business.name} (&ldquo;we,&rdquo; &ldquo;us&rdquo;), a website
-        design business run by {business.owner} in {business.city}, California, collects, uses and
-        protects information when you visit webcheer.co, fill out one of our forms or ads, chat with us,
-        or receive text messages from us.
+        WebCheer builds websites and manages social media for small businesses. This page explains
+        what information we collect through webcheer.co, through our ad forms on Facebook and
+        Instagram, and when you get in touch with us. It also explains what we do with it and how to
+        ask us to delete it.
+      </p>
+      <p>
+        The apps listed on webcheer.co have their own privacy policies on their own pages. This
+        policy doesn&apos;t cover them.
       </p>
 
-      <h2>Information we collect</h2>
+      <h2>What we collect</h2>
+      <p>
+        <strong>Ad forms on Facebook and Instagram.</strong> When you fill in one of our forms, we
+        receive your answers:
+      </p>
       <ul>
+        <li>your name</li>
+        <li>your phone number</li>
+        <li>your email address</li>
+        <li>your business name</li>
+        <li>your current website address</li>
+        <li>your type of business</li>
+        <li>when you want a new site live</li>
+        <li>whether you&apos;re the owner or decision-maker</li>
+        <li>whether you ticked either of the two optional boxes agreeing to text messages</li>
+      </ul>
+      <p>
+        <strong>Forms on this website.</strong> We receive your name, your email address and, if you
+        choose to add them, your current website and a message. With the form we also receive the
+        time you sent it, your browser type, and where you came from (the site that linked to us or
+        the campaign tag in the link).
+      </p>
+      <p>
+        <strong>The free audit tool.</strong> We receive the website address you enter and send it
+        to Google PageSpeed Insights to run the test.
+      </p>
+      <p>
+        <strong>Emails and calls.</strong> We keep the emails you send us and the notes we take when
+        we talk with you.
+      </p>
+      <p>
+        <strong>Visiting the site.</strong>{" "}Our hosting provider keeps standard server logs: your IP
+        address, your browser type, the page you asked for and the time. We don&apos;t use
+        advertising cookies or analytics trackers on this site.
+      </p>
+
+      <h2>Why we collect it</h2>
+      <ul>
+        <li>To build the free website preview you asked for and send it to you.</li>
+        <li>To reply to you and follow up about your request by email or phone.</li>
+        <li>To do the work for our clients and bill for it.</li>
+        <li>To keep the site running and stop abuse of our forms.</li>
         <li>
-          <strong>Information you give us:</strong> your name, email address, phone number, business
-          name, current website address, and anything you write in a form, chat or message. This includes
-          forms on our website and lead forms on Facebook and Instagram.
-        </li>
-        <li>
-          <strong>Information collected automatically:</strong> basic technical data such as browser
-          type, pages visited and approximate location, used to keep the site working and understand
-          how it is used.
+          To send you text messages, only if you agreed to them. See &quot;Text messages&quot;
+          below.
         </li>
       </ul>
+      <p>
+        We use what you give us for the reason you gave it. We don&apos;t sell your personal
+        information.
+      </p>
 
-      <h2>How we use it</h2>
+      <h2>Who handles your information</h2>
+      <p>A few companies process information for us so we can run the business:</p>
       <ul>
-        <li>To build and send you a free demo of your rebuilt website.</li>
-        <li>To reply to your questions, schedule calls and provide the services you sign up for.</li>
-        <li>To send text messages and emails about your request, your demo and your account.</li>
-        <li>To run, improve and secure our website and services.</li>
+        <li>
+          <strong>GoHighLevel</strong> is our customer database. It stores your contact details and
+          the history of our conversations.
+        </li>
+        <li>
+          <strong>Meta</strong> runs our ad forms on Facebook and Instagram. Meta collects your
+          answers under its own privacy policy and passes them to us.
+        </li>
+        <li>
+          <strong>Vercel</strong> hosts this website, and <strong>Cloudflare</strong> routes traffic
+          to it.
+        </li>
+        <li>
+          <strong>Make</strong> passes submissions from the forms on this website to us.
+        </li>
+        <li>
+          <strong>Google PageSpeed Insights</strong> tests the website address you enter in the free
+          audit tool.
+        </li>
+        <li>Our email and phone providers carry the messages and calls between us.</li>
       </ul>
-
-      <h2>Text messages (SMS)</h2>
       <p>
-        If you give us your phone number and agree to receive texts, {business.name} may send you
-        messages about your website demo, appointment reminders, follow-ups on your request, and
-        customer care. Message frequency varies. Message and data rates may apply. Reply{" "}
-        <strong>STOP</strong> to opt out at any time, or <strong>HELP</strong> for help. You can also
-        reach us at {business.phoneDisplay} or {business.email}. Consent to receive texts is not a
-        condition of any purchase.
-      </p>
-      <p>
-        <strong>
-          We do not sell, rent or share your mobile phone number or SMS opt-in consent with any third
-          parties or affiliates for their marketing or promotional purposes.
-        </strong>{" "}
-        Text messaging originator opt-in data and consent will not be shared with any third parties,
-        except the service providers that deliver our messages on our behalf.
+        If a court order or the law requires it, we&apos;ll hand over the information we&apos;re
+        required to.
       </p>
 
-      <h2>Who we share information with</h2>
+      <h2>Text messages</h2>
       <p>
-        We do not sell your personal information. We share it only with service providers that help
-        us run the business, such as our customer relationship and messaging platform, website hosting,
-        scheduling and payment providers, and only as needed to provide our services. We may also
-        disclose information if required by law.
+        Texting is opt-in only. You&apos;ll get text messages from WebCheer only if you ticked a
+        texting consent box on one of our forms. Giving us your phone number doesn&apos;t sign you
+        up for texts, and you don&apos;t have to agree to texts to work with us.
+      </p>
+      <p>
+        There are two separate boxes. One is for marketing texts about special offers, discounts and
+        service updates. The other is for non-marketing texts about your free website preview,
+        including the preview link and appointment reminders. You can tick one, both or neither.
+      </p>
+      <p>
+        Message frequency varies. Message and data rates may apply. Reply STOP to any text to opt
+        out, or reply HELP for help.
+      </p>
+      {/* Required word for word by the A2P registration. Plain text only, do not edit. */}
+      <p>No mobile information will be shared with third parties/affiliates for marketing/promotional purposes. Information sharing to subcontractors in support services, such as customer service, is permitted. All other use case categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties.</p>
+      <p>
+        The full text messaging terms are on our <Link href="/terms">Terms</Link> page.
       </p>
 
       <h2>How long we keep it</h2>
       <p>
-        We keep your information for as long as needed to respond to you and provide our services, and
-        then for as long as required for legal, tax or accounting reasons.
+        We keep your information for as long as we need it for the reason you gave it to us, or
+        until you ask us to delete it.
       </p>
 
-      <h2>Your choices and rights</h2>
+      <h2>Deleting or correcting your information</h2>
       <p>
-        You can ask us to access, correct or delete your personal information, or to stop contacting
-        you, by emailing {business.email}. California residents have rights under the California
-        Consumer Privacy Act, including the right to know, delete and correct personal information and
-        the right to opt out of its sale or sharing. We do not sell or share personal information as
-        those terms are defined in that law.
+        Call us at <Phone />{" "}and tell us your name and the phone number or email address you used.
+        We&apos;ll delete what we hold about you, or correct it, and tell you when it&apos;s done.
+      </p>
+      <p>
+        We may keep records the law requires us to keep, such as invoices. If you opted out of
+        texts, we keep a record of that so we don&apos;t text you again.
+      </p>
+
+      <h2>Do Not Track</h2>
+      <p>
+        Some browsers can send a &quot;Do Not Track&quot; signal. This site doesn&apos;t track what
+        you do over time or on other websites, so it behaves the same whether that signal is on or
+        off.
+      </p>
+      <p>
+        We don&apos;t have advertising or analytics tools from other companies on this site, so no
+        other company collects information through it about what you do over time and across
+        different websites.
       </p>
 
       <h2>Children</h2>
-      <p>Our services are for businesses and are not directed to children under 13.</p>
-
-      <h2>Changes</h2>
       <p>
-        We may update this policy. The date at the top shows when it last changed.
+        Our services are for businesses. This site isn&apos;t directed to children under 13, and we
+        don&apos;t knowingly collect their information.
       </p>
 
-      <h2>Contact us</h2>
-      <p>
-        {business.name}
-        <br />
-        {businessAddress}
-        <br />
-        <a href={business.phoneHref}>{business.phoneDisplay}</a>
-        <br />
-        <a href={`mailto:${business.email}`}>{business.email}</a>
-      </p>
+      <h2>Changes to this policy</h2>
+      <p>If we change this policy, we&apos;ll update this page and the date at the top.</p>
+
+      <h2>Contact</h2>
+      <LegalContact />
     </LegalPage>
   );
 }

@@ -1,97 +1,111 @@
 import type { Metadata } from "next";
-import { LegalPage } from "../LegalPage";
-import { business, businessAddress } from "../business";
+import Link from "next/link";
+import { LegalContact, LegalPage, Phone } from "../LegalPage";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — WebCheer",
-  description: "The terms for using webcheer.co and WebCheer's website services, including text messages.",
+  title: "Terms — WebCheer",
+  description: "Terms for using webcheer.co and for WebCheer text messages.",
   alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of Service" updated="December 18, 2026">
+    <LegalPage title="Terms and Conditions" dateLabel="Last updated">
       <p>
-        These terms apply to your use of webcheer.co and the services of {business.name}, a website
-        design business run by {business.owner} in {business.city}, California. By using the site or our
-        services, you agree to these terms.
+        These terms cover webcheer.co and text messages from WebCheer. WebCheer builds websites and
+        manages social media for small businesses. By using this site, you agree to these terms.
       </p>
 
-      <h2>Our services</h2>
+      <h2>Text messaging terms</h2>
       <p>
-        {business.name} designs, builds, hosts and maintains websites for small businesses. A free
-        demo of a rebuilt website comes with no obligation. A website goes live only after you sign up
-        for a plan. The price, what is included and the length of any plan are set out in the agreement
-        you sign with us, which controls if it differs from these terms.
+        <strong>The program.</strong> WebCheer text messages are for people who ticked a texting
+        consent box on a WebCheer form. Agreeing to texts is optional. It is not a condition of
+        buying anything from WebCheer.
       </p>
-
-      <h2>Your content</h2>
       <p>
-        You confirm that you have the right to let us use any text, images, logos and other material
-        you send us or that appears on your current website. You keep ownership of your own content.
+        <strong>What we send.</strong> There are two kinds of messages, and you agree to each one
+        separately:
       </p>
-
-      <h2>SMS terms</h2>
       <ul>
+        <li>Marketing text messages about special offers, discounts and service updates.</li>
         <li>
-          <strong>Program:</strong> {business.name} customer care and website demo updates. When you
-          give us your phone number and agree to receive texts, we may send messages about your demo,
-          your request, appointment reminders and your account.
-        </li>
-        <li>
-          <strong>Frequency:</strong> message frequency varies.
-        </li>
-        <li>
-          <strong>Cost:</strong> message and data rates may apply.
-        </li>
-        <li>
-          <strong>Opt out:</strong> reply <strong>STOP</strong> at any time to stop receiving texts. You
-          will receive one message confirming you have been unsubscribed.
-        </li>
-        <li>
-          <strong>Help:</strong> reply <strong>HELP</strong>, call {business.phoneDisplay} or email{" "}
-          {business.email}.
-        </li>
-        <li>
-          Carriers are not liable for delayed or undelivered messages. Consent to receive texts is not a
-          condition of purchase.
-        </li>
-        <li>
-          See our <a href="/privacy">Privacy Policy</a> for how we handle your information. We do not
-          share your mobile number or SMS consent with third parties for marketing.
+          Non-marketing text messages about your free website preview, including the preview link
+          and appointment reminders.
         </li>
       </ul>
-
-      <h2>What we don&apos;t promise</h2>
+      <p>The consent boxes on our forms read:</p>
+      {/* Required word for word by the A2P registration. Plain text only, do not edit. */}
+      <blockquote>I consent to receive marketing text messages, about special offers, discounts, and service updates, from WebCheer at the phone number provided. Message frequency may vary. Message &amp; data rates may apply. Text HELP for assistance, reply STOP to opt out.</blockquote>
+      <blockquote>I consent to receive non-marketing text messages from WebCheer about my free website preview, including the preview link and appointment reminders. Message frequency may vary, message &amp; data rates may apply. Text HELP for assistance, reply STOP to opt out.</blockquote>
       <p>
-        We work to build fast, accessible websites, but we do not guarantee search engine rankings,
-        sales or other business results, or that a website will prevent legal claims, including claims
-        under the Americans with Disabilities Act.
+        <strong>How often.</strong> Message frequency varies.
+      </p>
+      <p>
+        <strong>Cost.</strong> Message and data rates may apply. Your mobile carrier sets those
+        charges.
+      </p>
+      <p>
+        <strong>Stop.</strong> <strong>Reply STOP to any text from WebCheer to opt out.</strong>{" "}
+        We&apos;ll send one message to confirm, and after that you won&apos;t get any more texts
+        from us. You can also opt out by calling <Phone />.
+      </p>
+      <p>
+        <strong>Rejoining.</strong> If you want texts again after opting out, tick a texting consent
+        box on one of our forms again.
+      </p>
+      <p>
+        <strong>Help.</strong> <strong>Reply HELP to any text from WebCheer for help,</strong> or
+        call <Phone />.
+      </p>
+      <p>
+        <strong>Carriers.</strong> Carriers are not liable for delayed or undelivered messages.
+      </p>
+      <p>
+        <strong>Privacy.</strong> Our <Link href="/privacy">Privacy Policy</Link> explains how we
+        handle your phone number and your consent.
       </p>
 
-      <h2>Limitation of liability</h2>
+      <h2>Using this site</h2>
       <p>
-        To the extent the law allows, {business.name} is not liable for indirect or consequential
-        damages, and our total liability for any claim is limited to the amount you paid us in the three
-        months before the claim.
+        The information on this site is general information about our services. Results from the
+        free audit tool come from Google PageSpeed Insights. They&apos;re automated and can miss
+        things.
+      </p>
+      <p>
+        Please don&apos;t misuse the site. Don&apos;t try to break it or overload it, and don&apos;t
+        submit someone else&apos;s details in our forms without their permission.
       </p>
 
-      <h2>Changes</h2>
-      <p>We may update these terms. The date at the top shows when they last changed.</p>
-
-      <h2>Governing law</h2>
-      <p>These terms are governed by the laws of the State of California.</p>
-
-      <h2>Contact us</h2>
+      <h2>Paid services</h2>
       <p>
-        {business.name}
-        <br />
-        {businessAddress}
-        <br />
-        <a href={business.phoneHref}>{business.phoneDisplay}</a>
-        <br />
-        <a href={`mailto:${business.email}`}>{business.email}</a>
+        Paid work is covered by a separate written agreement between you and WebCheer. This page
+        doesn&apos;t set prices or service terms. If your agreement and these terms say different
+        things, your agreement applies.
       </p>
+
+      <h2>Content</h2>
+      <p>
+        The text, design and code on this site belong to WebCheer. Client names, logos and work
+        shown here belong to their owners. Please don&apos;t copy any of it without permission.
+      </p>
+
+      <h2>Links to other sites</h2>
+      <p>
+        This site links to other websites. We don&apos;t control them and aren&apos;t responsible
+        for what&apos;s on them.
+      </p>
+
+      <h2>Liability</h2>
+      <p>
+        This site is provided as is. To the extent the law allows, WebCheer isn&apos;t liable for
+        losses that come from using this site or relying on what&apos;s on it.
+      </p>
+
+      <h2>Changes to these terms</h2>
+      <p>If we change these terms, we&apos;ll update this page and the date at the top.</p>
+
+      <h2>Contact</h2>
+      <LegalContact />
     </LegalPage>
   );
 }
