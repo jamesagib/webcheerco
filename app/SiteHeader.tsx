@@ -31,9 +31,17 @@ const DEFAULT_LINKS: LinkItem[] = [
 export function SiteHeader({
   links = DEFAULT_LINKS,
   contactHref = "/#contact",
+  logoSrc = "/assets/webcheer-logo.png",
+  logoAlt = "WebCheer",
+  logoWidth = 140,
+  logoHeight = 28,
 }: {
   links?: LinkItem[];
   contactHref?: string;
+  logoSrc?: string;
+  logoAlt?: string;
+  logoWidth?: number;
+  logoHeight?: number;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -56,10 +64,10 @@ export function SiteHeader({
         <div className="wrap nav-inner">
           <Link href="/" className="brand" aria-label="WebCheer home">
             <Image
-              src="/assets/webcheer-logo.png"
-              alt="WebCheer"
-              width={140}
-              height={28}
+              src={logoSrc}
+              alt={logoAlt}
+              width={logoWidth}
+              height={logoHeight}
               priority
             />
           </Link>
