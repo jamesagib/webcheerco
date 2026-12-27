@@ -4608,3 +4608,57 @@ footer {
 .legal-body a { color: var(--accent-ink); text-decoration: underline; }
 .foot-contact { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--ink-3); }
 .foot-contact a:hover { color: var(--ink); }
+
+/* ---------- /onboard client onboarding ---------- */
+.onboard {
+  background: var(--bg);
+  color: var(--ink);
+  padding: 56px 0 96px;
+}
+.onboard-wrap { max-width: 760px; }
+.onboard-eyebrow {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--ink);
+}
+.onboard-h1 {
+  font-size: clamp(36px, 7vw, 64px);
+  line-height: 1.02;
+  margin: 0 0 18px;
+  text-wrap: balance;
+}
+.onboard-h1 em { font-style: italic; color: var(--accent); }
+.onboard-lede {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 540px;
+  margin: 0 0 36px;
+}
+.onboard-embed {
+  width: 100%;
+  min-height: 720px;
+}
+.onboard-embed iframe {
+  display: block;
+  width: 100%;
+  min-height: 720px;
+  border: 0;
+  background: transparent;
+}
+.onboard-noscript {
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.onboard-noscript a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 720px) {
+  .onboard { padding: 40px 0 72px; }
+  .onboard-h1 { font-size: clamp(32px, 9vw, 44px); }
+  .onboard-lede { font-size: 16px; margin-bottom: 28px; }
+  .onboard-embed,
+  .onboard-embed iframe { min-height: 640px; }
+}
