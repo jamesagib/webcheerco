@@ -31,7 +31,7 @@ export default async function OpengraphImage() {
       loadFont("Inter", 400),
       loadFont("Inter", 500),
       loadFont("Instrument Serif", 400, true),
-      readFile(join(process.cwd(), "public/assets/webcheer-logo.png")),
+      readFile(join(process.cwd(), "public/assets/webcheer-media-mark.png")),
     ]);
   const logoSrc = `data:image/png;base64,${logoBuf.toString("base64")}`;
 
@@ -51,7 +51,13 @@ export default async function OpengraphImage() {
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={logoSrc} alt="WebCheer Media" height={56} />
+          <img
+            src={logoSrc}
+            alt="WebCheer Media"
+            width={56}
+            height={56}
+            style={{ borderRadius: 12 }}
+          />
         </div>
 
         <div

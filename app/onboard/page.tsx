@@ -28,7 +28,12 @@ export const metadata: Metadata = {
 export default function OnboardPage() {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader
+        logoSrc="/assets/webcheer-media-wordmark.png"
+        logoAlt="WebCheer Media"
+        logoWidth={148}
+        logoHeight={28}
+      />
       <main id="main" className="onboard">
         <div className="wrap onboard-wrap">
           <p className="eyebrow onboard-eyebrow">WebCheer Media</p>
