@@ -7,7 +7,7 @@ export const alt = "WebCheer. Websites, ads, and content for local crews";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const BG = "#F1ECE3";
+const BG = "#FAF8F4";
 const INK = "#14130F";
 const INK_2 = "rgba(20, 19, 15, 0.7)";
 const ACCENT = "#1FA7EE";
@@ -25,10 +25,9 @@ async function loadFont(family: string, weight: number) {
 }
 
 export default async function OpengraphImage() {
-  const [interRegular, interMedium, instrument, logoBuf] = await Promise.all([
-    loadFont("Inter", 400),
-    loadFont("Inter", 500),
-    loadFont("Instrument Serif", 400),
+  const [tightRegular, tightBold, logoBuf] = await Promise.all([
+    loadFont("Inter Tight", 400),
+    loadFont("Inter Tight", 700),
     readFile(join(process.cwd(), "public/assets/webcheer-wordmark.png")),
   ]);
   const logoSrc = `data:image/png;base64,${logoBuf.toString("base64")}`;
@@ -43,7 +42,7 @@ export default async function OpengraphImage() {
           flexDirection: "column",
           background: BG,
           padding: "64px 72px",
-          fontFamily: "Inter",
+          fontFamily: "Inter Tight",
           color: INK,
         }}
       >
@@ -66,11 +65,11 @@ export default async function OpengraphImage() {
             style={{
               display: "flex",
               flexDirection: "column",
-              fontFamily: "Instrument Serif",
-              fontSize: 92,
-              lineHeight: 0.98,
-              letterSpacing: -2.4,
-              fontWeight: 400,
+              fontFamily: "Inter Tight",
+              fontSize: 84,
+              lineHeight: 0.94,
+              letterSpacing: -3.2,
+              fontWeight: 700,
             }}
           >
             <div style={{ display: "flex" }}>More booked jobs</div>
@@ -96,14 +95,8 @@ export default async function OpengraphImage() {
     {
       ...size,
       fonts: [
-        { name: "Inter", data: interRegular, weight: 400, style: "normal" },
-        { name: "Inter", data: interMedium, weight: 500, style: "normal" },
-        {
-          name: "Instrument Serif",
-          data: instrument,
-          weight: 400,
-          style: "normal",
-        },
+        { name: "Inter Tight", data: tightRegular, weight: 400, style: "normal" },
+        { name: "Inter Tight", data: tightBold, weight: 700, style: "normal" },
       ],
     }
   );

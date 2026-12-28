@@ -4,6 +4,7 @@ import { useEffect } from "react";
 
 export function HomeAnimations() {
   useEffect(() => {
+    document.documentElement.classList.add("home-js");
     const nav = document.getElementById("nav");
     const onScroll = () => {
       if (nav) nav.classList.toggle("is-scrolled", window.scrollY > 4);
@@ -16,7 +17,10 @@ export function HomeAnimations() {
 
     if (reduced) {
       nodes.forEach((el) => el.classList.add("is-visible"));
-      return () => document.removeEventListener("scroll", onScroll);
+      return () => {
+        document.documentElement.classList.remove("home-js");
+        document.removeEventListener("scroll", onScroll);
+      };
     }
 
     const io = new IntersectionObserver(
@@ -33,6 +37,7 @@ export function HomeAnimations() {
     nodes.forEach((el) => io.observe(el));
 
     return () => {
+      document.documentElement.classList.remove("home-js");
       document.removeEventListener("scroll", onScroll);
       io.disconnect();
     };

@@ -26,46 +26,46 @@ const services = [
     num: "01",
     title: "Websites",
     line: "Design, build, ADA-friendly, and fast",
+    tags: ["Design", "Build", "ADA"],
     href: "",
   },
   {
     num: "02",
     title: "Social",
     line: "Reels and short-form that show the work",
+    tags: ["Reels", "Short-form"],
     href: "",
   },
   {
     num: "03",
     title: "Meta ads",
     line: "Lead campaigns, instant forms, and creative",
+    tags: ["Leads", "Creative"],
     href: "",
   },
   {
     num: "04",
     title: "AI install",
     line: "One day in your office, then it runs",
+    tags: ["One day", "In office"],
     href: "/ai-install",
   },
 ];
 
 const steps = [
-  { num: "01", title: "Book a call", line: "Tell us the trade, the city, and the goal" },
-  { num: "02", title: "We map the work", line: "Site, content, ads, or the office install" },
-  { num: "03", title: "We ship and run it", line: "You stay on the job. We handle the rest" },
+  { num: "01", title: "Book a call", line: "Trade, city, and goal" },
+  { num: "02", title: "Map the work", line: "Site, content, ads, or AI" },
+  { num: "03", title: "Ship and run it", line: "You stay on the job" },
 ];
 
 const faqs = [
   {
     q: "Who is this for?",
-    a: "Local service businesses in Orange County, LA, and the Inland Empire. Contractors, remodelers, home services, and similar crews.",
+    a: "Local service businesses in Orange County, LA, and the Inland Empire.",
   },
   {
-    q: "What do you actually do?",
+    q: "What do you do?",
     a: "Websites, social and short-form, Meta ads, and the 1-Day In-Office AI Install.",
-  },
-  {
-    q: "Do you only build websites?",
-    a: "No. The site is one piece. We also make the content, run the ads, and can install AI in the office.",
   },
   {
     q: "How do we start?",
@@ -93,96 +93,144 @@ export default function Home() {
 
       <main id="main">
         <section className="home-hero" id="hero">
-          <div className="wrap home-hero-grid">
-            <div className="home-hero-copy">
-              <p className="home-kicker">Yorba Linda studio for SoCal trades</p>
-              <h1 className="display home-hero-title">
-                More booked jobs
-                <br />
-                for local crews
-                <span className="home-period" aria-hidden="true">
-                  .
+          <div className="wrap home-hero-inner">
+            <p className="home-kicker">Yorba Linda studio for SoCal trades</p>
+            <h1 className="home-hero-title">
+              More booked jobs
+              <br />
+              for local crews
+              <span className="home-period" aria-hidden="true">
+                .
+              </span>
+            </h1>
+            <p className="home-hero-sub">
+              Websites, reels, Meta ads,
+              <br />
+              and a one-day AI install
+            </p>
+            <div className="home-hero-actions">
+              <a href="#book" className="btn">
+                Book a call
+                <span className="arrow" aria-hidden="true">
+                  <ArrowGlyph />
                 </span>
-              </h1>
-              <p className="home-hero-sub">
-                Websites, reels, Meta ads, and a one-day AI install
-              </p>
-              <div className="home-hero-actions">
-                <a href="#book" className="btn">
-                  Book a call
-                  <span className="arrow" aria-hidden="true">
-                    <ArrowGlyph />
-                  </span>
-                </a>
-                <a href="#services" className="btn btn-ghost">
-                  See services
-                  <span className="arrow" aria-hidden="true">
-                    <ArrowGlyph />
-                  </span>
-                </a>
-              </div>
+              </a>
+              <a href="#work" className="btn btn-ghost">
+                See work
+                <span className="arrow" aria-hidden="true">
+                  <ArrowGlyph />
+                </span>
+              </a>
             </div>
-
-            <aside className="home-hero-panel" aria-label="What WebCheer does">
-              <Image
-                src="/assets/webcheer-mark-square.png"
-                alt=""
-                width={72}
-                height={72}
-                className="home-hero-mark"
-              />
-              <ul>
-                {services.map((service) => (
-                  <li key={service.num}>
-                    <span>{service.num}</span>
-                    <strong>{service.title}</strong>
-                  </li>
-                ))}
-              </ul>
-            </aside>
+            <div className="home-hero-shots">
+              {work.map((item, index) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`home-hero-shot home-hero-shot-${index + 1}`}
+                >
+                  <Image
+                    src={item.image}
+                    alt={`${item.name} website`}
+                    width={1440}
+                    height={900}
+                    sizes="(max-width: 900px) 78vw, 30vw"
+                  />
+                </a>
+              ))}
+            </div>
           </div>
         </section>
 
         <section className="home-section" id="services">
           <div className="wrap">
             <div className="home-section-head reveal">
-              <p className="home-kicker">Services</p>
-              <h2 className="display">Four ways we help</h2>
+              <div>
+                <p className="home-kicker">Services</p>
+                <h2>Four ways we help</h2>
+              </div>
+              <p className="home-section-note">
+                Pick one service, or run them together
+              </p>
             </div>
-            <div className="home-service-list">
-              {services.map((service) =>
-                service.href.startsWith("/") ? (
+            <div className="home-service-grid">
+              {services.map((service) => {
+                const inner = (
+                  <>
+                    <span className="home-service-num">{service.num}</span>
+                    <h3>{service.title}</h3>
+                    <p>{service.line}</p>
+                    <ul className="home-tags">
+                      {service.tags.map((tag) => (
+                        <li key={tag}>{tag}</li>
+                      ))}
+                    </ul>
+                  </>
+                );
+                return service.href.startsWith("/") ? (
                   <Link
                     key={service.num}
                     href={service.href}
-                    className="home-service reveal"
+                    className="home-service-card reveal"
                   >
-                    <span className="home-service-num">{service.num}</span>
-                    <span className="home-service-title">{service.title}</span>
-                    <span className="home-service-line">{service.line}</span>
+                    {inner}
                   </Link>
                 ) : (
-                  <article key={service.num} className="home-service reveal">
-                    <span className="home-service-num">{service.num}</span>
-                    <span className="home-service-title">{service.title}</span>
-                    <span className="home-service-line">{service.line}</span>
+                  <article key={service.num} className="home-service-card reveal">
+                    {inner}
                   </article>
-                )
-              )}
+                );
+              })}
             </div>
           </div>
         </section>
 
-        <section className="home-section home-section-paper" id="process">
+        <section className="home-section" id="work">
           <div className="wrap">
             <div className="home-section-head reveal">
-              <p className="home-kicker">Process</p>
-              <h2 className="display">Call, plan, launch</h2>
+              <div>
+                <p className="home-kicker">Work</p>
+                <h2>Sites we built</h2>
+              </div>
+              <p className="home-section-note">Open a live site</p>
+            </div>
+            <ul className="home-work">
+              {work.map((item) => (
+                <li key={item.href} className="reveal">
+                  <a href={item.href} target="_blank" rel="noopener noreferrer">
+                    <span className="home-work-shot">
+                      <Image
+                        src={item.image}
+                        alt={`${item.name} website`}
+                        width={1440}
+                        height={900}
+                        sizes="(max-width: 900px) 100vw, 30vw"
+                      />
+                    </span>
+                    <span className="home-work-kind">{item.kind}</span>
+                    <span className="home-work-name">{item.name}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="home-section" id="process">
+          <div className="wrap">
+            <div className="home-section-head reveal">
+              <div>
+                <p className="home-kicker">Process</p>
+                <h2>Call, plan, launch</h2>
+              </div>
+              <p className="home-section-note">Three steps, then we run it</p>
             </div>
             <ol className="home-process">
               {steps.map((step) => (
                 <li key={step.num} className="reveal">
-                  <span>{step.num}</span>
+                  <span className="home-process-num">{step.num}</span>
                   <h3>{step.title}</h3>
                   <p>{step.line}</p>
                 </li>
@@ -191,55 +239,37 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="home-section" id="work">
-          <div className="wrap">
-            <div className="home-section-head reveal">
-              <p className="home-kicker">Work</p>
-              <h2 className="display">Sites we built</h2>
-            </div>
-            <ul className="home-work">
-              {work.map((item) => (
-                <li key={item.href} className="reveal">
-                  <a href={item.href} target="_blank" rel="noopener noreferrer">
-                    <span className="home-work-name">{item.name}</span>
-                    <span className="home-work-meta">
-                      {item.kind}
-                      <span aria-hidden="true"> ↗</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
         <section className="home-ai" id="ai-install">
-          <div className="wrap home-ai-inner reveal">
-            <Image
-              src="/assets/webcheer-mark-square.png"
-              alt=""
-              width={64}
-              height={64}
-            />
-            <div>
-              <p className="home-kicker home-kicker-on-dark">AI install</p>
-              <h2 className="display">One day in your office</h2>
-              <p>James sets up the assistant at your desk</p>
+          <div className="wrap">
+            <div className="home-ai-panel reveal">
+              <Image
+                src="/assets/webcheer-mark-square.png"
+                alt=""
+                width={72}
+                height={72}
+              />
+              <div>
+                <p className="home-kicker home-kicker-on-dark">AI install</p>
+                <h2>One day in your office</h2>
+                <p>James sets up the assistant at your desk</p>
+              </div>
+              <Link href="/ai-install" className="btn home-ai-btn">
+                See the install
+                <span className="arrow" aria-hidden="true">
+                  <ArrowGlyph />
+                </span>
+              </Link>
             </div>
-            <Link href="/ai-install" className="btn home-ai-btn">
-              See the install
-              <span className="arrow" aria-hidden="true">
-                <ArrowGlyph />
-              </span>
-            </Link>
           </div>
         </section>
 
         <section className="home-section" id="faq">
           <div className="wrap">
             <div className="home-section-head reveal">
-              <p className="home-kicker">FAQ</p>
-              <h2 className="display">Before the call</h2>
+              <div>
+                <p className="home-kicker">FAQ</p>
+                <h2>Before the call</h2>
+              </div>
             </div>
             <div className="home-faq">
               {faqs.map((item) => (
@@ -253,14 +283,16 @@ export default function Home() {
         </section>
 
         <section className="home-book" id="book">
-          <div className="wrap home-book-grid">
-            <div className="reveal">
-              <p className="home-kicker">Book</p>
-              <h2 className="display">Pick a time</h2>
-              <p className="home-book-sub">A short call to see if we are a fit</p>
-            </div>
-            <div className="reveal">
-              <HomeBooking />
+          <div className="wrap">
+            <div className="home-book-panel">
+              <div className="reveal">
+                <p className="home-kicker">Book</p>
+                <h2>Pick a time</h2>
+                <p className="home-book-sub">A short call to see if we are a fit</p>
+              </div>
+              <div className="reveal">
+                <HomeBooking />
+              </div>
             </div>
           </div>
         </section>
