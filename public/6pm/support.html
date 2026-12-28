@@ -3,84 +3,135 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>6pm — Support</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/legal.css" />
+  <title>6pm Support</title>
+  <meta name="description" content="Help, FAQs, and contact for the 6pm iPhone app.">
+  <meta name="theme-color" content="#f5f7fa">
+  <link rel="icon" href="/6pm/img/favicon-32.png" sizes="32x32">
+  <link rel="icon" href="/6pm/img/icon.png" sizes="256x256">
+  <link rel="apple-touch-icon" href="/6pm/img/apple-touch-icon.png">
   <style>
-    .contact-box {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 28px 32px;
-      margin: 32px 0 8px;
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --ink: #111827;
+      --ink-2: #4b5565;
+      --ink-3: #6b7487;
+      --line: rgba(17, 24, 39, 0.08);
+      --night: #0b0d14;
+      --night-ink: #eef0f5;
+      --night-2nd: #a3a9b8;
+      --night-3: #7a8296;
+      --night-line: rgba(238, 240, 245, 0.08);
+      --accent: #1d6fa5;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .contact-box .label {
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--ink-3);
-      margin-bottom: 10px;
-    }
-    .contact-box .email {
-      font-family: 'Instrument Serif', serif;
-      font-style: italic;
-      font-size: clamp(22px, 3vw, 28px);
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      font-weight: 400;
       color: var(--ink);
-      display: inline-block;
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
     }
-    .contact-box .email:hover { color: var(--accent); }
-    .contact-box .reply {
-      font-family: 'Instrument Serif', serif;
-      font-style: italic;
-      font-size: 15px;
-      color: var(--ink-3);
-      margin-top: 8px;
-      margin-bottom: 0;
-    }
-    .faq-item {
-      padding: 28px 0;
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .wrap { width: min(720px, calc(100% - 48px)); margin: 0 auto; }
+
+    .nav {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--bg);
       border-bottom: 1px solid var(--line);
     }
-    .faq-item:last-child { border-bottom: 0; }
-    .faq-item h3 {
-      font-family: 'Instrument Serif', serif;
-      font-weight: 400;
-      font-size: clamp(22px, 2.6vw, 26px);
-      line-height: 1.2;
-      letter-spacing: -0.015em;
-      margin-top: 0;
-      margin-bottom: 10px;
-      color: var(--ink);
+    .nav .bar {
+      width: min(1120px, calc(100% - 48px)); margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; height: 64px;
     }
-    .faq-item p { margin-bottom: 0; }
+    .brand {
+      display: flex; align-items: center; gap: 8px;
+      text-decoration: none; font-weight: 500; font-size: 16px;
+    }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; }
+    .nav-links a { text-decoration: none; color: var(--ink-2); }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 36px; padding: 0 16px; border-radius: 10px;
+      background: var(--ink); color: #fff; text-decoration: none;
+      font-size: 14px; font-weight: 500;
+      transition: opacity 160ms var(--ease), transform 160ms var(--ease);
+    }
+    .nav-links a.btn, .nav-links a.btn:hover { color: #fff; }
+    .btn:hover { opacity: 0.88; }
+    .btn:active { transform: scale(0.98); }
+
+    .kicker { margin: 0 0 12px; font-size: 13px; line-height: 20px; color: var(--ink-3); }
+    h1 { margin: 0; font-size: clamp(32px, 5vw, 40px); line-height: 1.12; font-weight: 500; }
+    h2 { margin: 48px 0 0; font-size: 24px; font-weight: 500; }
+    h3 { margin: 0 0 8px; font-size: 18px; font-weight: 500; }
+    p { margin: 0; line-height: 1.55; color: var(--ink-2); }
+    .lead { margin-top: 16px; font-size: 18px; line-height: 28px; }
+
+    main { padding: 64px 0 96px; }
+    .contact {
+      margin: 32px 0 0; padding: 24px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    }
+    .contact .label { font-size: 13px; line-height: 20px; color: var(--ink-3); margin-bottom: 8px; }
+    .contact .email {
+      display: inline-block; font-size: 24px; font-weight: 500;
+      text-decoration: none; color: var(--ink);
+    }
+    .contact .reply { margin-top: 8px; font-size: 14px; color: var(--ink-3); }
+
+    .faq-item { padding: 24px 0; border-bottom: 1px solid var(--line); }
+    .faq-item:first-of-type { border-top: 1px solid var(--line); margin-top: 24px; }
+    .faq-item a { color: var(--ink); }
+
+    .footer {
+      background: var(--night); color: var(--night-3);
+      padding: 32px 0 40px; font-size: 14px;
+    }
+    .footer .bar {
+      width: min(1120px, calc(100% - 48px)); margin: 0 auto;
+      display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between;
+    }
+    .footer nav { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+    .footer a { text-decoration: none; color: var(--night-2nd); }
+    .footer a:hover { color: var(--night-ink); }
+
+    @media (max-width: 640px) {
+      .wrap, .nav .bar, .footer .bar { width: min(1120px, calc(100% - 32px)); }
+    }
   </style>
 </head>
 <body>
-  <header class="legal-nav">
-    <div class="legal-nav-inner">
-      <a href="/" class="legal-brand" aria-label="WebCheer home">
-        <img src="/assets/webcheer-logo.png" alt="WebCheer" />
-      </a>
-      <a href="/" class="legal-back"><span class="arrow">←</span><span>Back to webcheer.co</span></a>
+  <header class="nav">
+    <div class="bar">
+      <a class="brand" href="/6pm"><img src="/6pm/img/icon.png" alt="" width="32" height="32">6pm</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="/6pm">Home</a>
+        <a class="btn" href="https://apps.apple.com/app/id6747196638">Download</a>
+      </nav>
     </div>
   </header>
 
-  <main class="legal-article">
+  <main>
     <div class="wrap">
-      <p class="legal-eyebrow">6pm · Support</p>
-      <h1>Need a hand? <em>We've got you.</em></h1>
-      <p class="legal-updated">Help, FAQs, and how to reach us.</p>
+      <p class="kicker">6pm support</p>
+      <h1>Help with 6pm</h1>
+      <p class="lead">FAQs and how to reach us</p>
 
-      <div class="contact-box">
-        <div class="label">Email us anytime</div>
+      <div class="contact">
+        <div class="label">Email</div>
         <a href="mailto:jagib07@gmail.com" class="email">jagib07@gmail.com</a>
-        <p class="reply">We typically reply within 24 hours.</p>
+        <p class="reply">We typically reply within 24 hours</p>
       </div>
 
-      <h2>Frequently Asked Questions</h2>
+      <h2>Frequently asked questions</h2>
 
       <div class="faq-item">
         <h3>How do I change which apps are blocked?</h3>
@@ -89,17 +140,17 @@
 
       <div class="faq-item">
         <h3>Why can't I open my blocked apps?</h3>
-        <p>That's the point! 6pm uses Apple's Screen Time API for real, system-level blocking. Between 6 PM and 6 AM, your selected apps are completely inaccessible. They'll unlock automatically at 6 AM.</p>
+        <p>6pm uses Apple's Screen Time API for system-level blocking. Between 6 PM and 6 AM, your selected apps are inaccessible. They unlock automatically at 6 AM.</p>
       </div>
 
       <div class="faq-item">
-        <h3>How do I turn off the live activity on my lock screen?</h3>
-        <p>Open 6pm, tap the gear icon, then tap "live activity" to toggle it off.</p>
+        <h3>How do I turn off the Live Activity on my Lock Screen?</h3>
+        <p>Open 6pm, tap the gear icon, then tap "Live Activity" to toggle it off.</p>
       </div>
 
       <div class="faq-item">
         <h3>Does 6pm collect any of my data?</h3>
-        <p>No. Everything runs on your device. No accounts, no servers, no tracking. See our <a href="/6pm/privacypolicy.html">privacy policy</a> for details.</p>
+        <p>Screen Time blocking runs on your device. Apple handles which apps you choose and how long you use them, and 6pm cannot see that. Creating an account is optional. If you create one, we store account details as described in the <a href="/6pm/privacypolicy">privacy policy</a>.</p>
       </div>
 
       <div class="faq-item">
@@ -114,10 +165,15 @@
     </div>
   </main>
 
-  <footer class="legal-footer">
-    <div class="legal-footer-inner">
-      <span>© 2026 WebCheer.</span>
-      <a href="/">webcheer.co</a>
+  <footer class="footer">
+    <div class="bar">
+      <div>© 2026 6pm, made by <a href="https://www.webcheer.co">webcheer</a></div>
+      <nav aria-label="Footer">
+        <a href="/6pm">Home</a>
+        <a href="/6pm/privacypolicy">Privacy</a>
+        <a href="/6pm/terms">Terms</a>
+        <a href="https://apps.apple.com/app/id6747196638">App Store</a>
+      </nav>
     </div>
   </footer>
 </body>
