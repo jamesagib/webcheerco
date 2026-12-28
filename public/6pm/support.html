@@ -5,96 +5,103 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>6pm Support</title>
   <meta name="description" content="Help, FAQs, and contact for the 6pm iPhone app.">
-  <meta name="theme-color" content="#84C4F5">
+  <meta name="theme-color" content="#f5f7fa">
   <link rel="icon" href="/6pm/img/favicon-32.png" sizes="32x32">
   <link rel="icon" href="/6pm/img/icon.png" sizes="256x256">
   <link rel="apple-touch-icon" href="/6pm/img/apple-touch-icon.png">
   <style>
     :root {
-      --ink: #0b1220;
-      --ink-2: rgba(11, 18, 32, 0.68);
-      --ink-3: rgba(11, 18, 32, 0.46);
-      --sky: #84c4f5;
-      --sky-mid: #bfe7fb;
-      --sky-pale: #ebf8ff;
-      --day: #dcf4fd;
-      --paper: #f7fbfe;
-      --line: rgba(11, 18, 32, 0.08);
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --ink: #111827;
+      --ink-2: #4b5565;
+      --ink-3: #6b7487;
+      --line: rgba(17, 24, 39, 0.08);
+      --night: #0b0d14;
+      --night-ink: #eef0f5;
+      --night-2nd: #a3a9b8;
+      --night-3: #7a8296;
+      --night-line: rgba(238, 240, 245, 0.08);
+      --accent: #1d6fa5;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      font-weight: 400;
       color: var(--ink);
-      background: linear-gradient(180deg, var(--sky-pale) 0%, #fff 220px);
+      background: var(--bg);
       -webkit-font-smoothing: antialiased;
     }
     img { display: block; max-width: 100%; height: auto; }
     a { color: inherit; }
-    .wrap { width: min(760px, calc(100% - 48px)); margin: 0 auto; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .wrap { width: min(720px, calc(100% - 48px)); margin: 0 auto; }
 
     .nav {
       position: sticky; top: 0; z-index: 20;
-      backdrop-filter: saturate(180%) blur(18px);
-      -webkit-backdrop-filter: saturate(180%) blur(18px);
-      background: rgba(235, 248, 255, 0.78);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
     }
     .nav .bar {
       width: min(1120px, calc(100% - 48px)); margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; height: 68px;
+      display: flex; align-items: center; justify-content: space-between; height: 64px;
     }
     .brand {
-      display: flex; align-items: center; gap: 10px;
-      text-decoration: none; font-weight: 700; font-size: 20px; letter-spacing: -0.03em;
+      display: flex; align-items: center; gap: 8px;
+      text-decoration: none; font-weight: 500; font-size: 16px;
     }
-    .brand img { width: 34px; height: 34px; border-radius: 8px; }
-    .nav-links { display: flex; align-items: center; gap: 22px; font-weight: 600; font-size: 14px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; }
     .nav-links a { text-decoration: none; color: var(--ink-2); }
     .nav-links a:hover { color: var(--ink); }
-    .nav-links .pill { color: #fff; background: var(--ink); padding: 9px 16px; border-radius: 999px; }
-
-    .eyebrow {
-      margin: 0 0 14px; font-size: 12px; font-weight: 700;
-      letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3);
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 36px; padding: 0 16px; border-radius: 10px;
+      background: var(--ink); color: #fff; text-decoration: none;
+      font-size: 14px; font-weight: 500;
+      transition: opacity 160ms var(--ease), transform 160ms var(--ease);
     }
-    h1 { margin: 0; font-size: clamp(36px, 6vw, 56px); line-height: 1.02; letter-spacing: -0.04em; }
-    h2 { margin: 48px 0 8px; font-size: 28px; letter-spacing: -0.03em; }
-    h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -0.02em; }
-    p { margin: 0; line-height: 1.6; color: var(--ink-2); }
-    .lead { margin-top: 16px; font-size: 18px; }
+    .nav-links a.btn, .nav-links a.btn:hover { color: #fff; }
+    .btn:hover { opacity: 0.88; }
+    .btn:active { transform: scale(0.98); }
 
-    main { padding: 56px 0 88px; }
+    .kicker { margin: 0 0 12px; font-size: 13px; line-height: 20px; color: var(--ink-3); }
+    h1 { margin: 0; font-size: clamp(32px, 5vw, 40px); line-height: 1.12; font-weight: 500; }
+    h2 { margin: 48px 0 0; font-size: 24px; font-weight: 500; }
+    h3 { margin: 0 0 8px; font-size: 18px; font-weight: 500; }
+    p { margin: 0; line-height: 1.55; color: var(--ink-2); }
+    .lead { margin-top: 16px; font-size: 18px; line-height: 28px; }
+
+    main { padding: 64px 0 96px; }
     .contact {
-      margin: 32px 0 8px; padding: 28px;
-      background: #fff; border: 1px solid var(--line); border-radius: 24px;
+      margin: 32px 0 0; padding: 24px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
     }
-    .contact .label {
-      font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px;
-    }
+    .contact .label { font-size: 13px; line-height: 20px; color: var(--ink-3); margin-bottom: 8px; }
     .contact .email {
-      display: inline-block; font-size: clamp(22px, 3vw, 28px);
-      font-weight: 700; letter-spacing: -0.03em; text-decoration: none; color: var(--ink);
+      display: inline-block; font-size: 24px; font-weight: 500;
+      text-decoration: none; color: var(--ink);
     }
-    .contact .reply { margin-top: 8px; font-size: 15px; color: var(--ink-3); }
+    .contact .reply { margin-top: 8px; font-size: 14px; color: var(--ink-3); }
 
     .faq-item { padding: 24px 0; border-bottom: 1px solid var(--line); }
-    .faq-item:last-child { border-bottom: 0; }
+    .faq-item:first-of-type { border-top: 1px solid var(--line); margin-top: 24px; }
     .faq-item a { color: var(--ink); }
 
     .footer {
-      background: #000; color: rgba(255,255,255,0.5);
-      padding: 28px 0 40px; font-size: 14px;
+      background: var(--night); color: var(--night-3);
+      padding: 32px 0 40px; font-size: 14px;
     }
     .footer .bar {
       width: min(1120px, calc(100% - 48px)); margin: 0 auto;
-      display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between;
+      display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between;
     }
-    .footer nav { display: flex; flex-wrap: wrap; gap: 12px 24px; font-weight: 600; }
-    .footer a { text-decoration: none; color: rgba(255,255,255,0.72); }
-    .footer a:hover { color: #fff; }
+    .footer nav { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+    .footer a { text-decoration: none; color: var(--night-2nd); }
+    .footer a:hover { color: var(--night-ink); }
 
     @media (max-width: 640px) {
       .wrap, .nav .bar, .footer .bar { width: min(1120px, calc(100% - 32px)); }
@@ -104,24 +111,24 @@
 <body>
   <header class="nav">
     <div class="bar">
-      <a class="brand" href="/6pm"><img src="/6pm/img/icon.png" alt="" width="34" height="34">6pm</a>
+      <a class="brand" href="/6pm"><img src="/6pm/img/icon.png" alt="" width="32" height="32">6pm</a>
       <nav class="nav-links" aria-label="Main">
         <a href="/6pm">Home</a>
-        <a class="pill" href="https://apps.apple.com/app/id6747196638">Download</a>
+        <a class="btn" href="https://apps.apple.com/app/id6747196638">Download</a>
       </nav>
     </div>
   </header>
 
   <main>
     <div class="wrap">
-      <p class="eyebrow">6pm Support</p>
-      <h1>Need a hand? We've got you.</h1>
-      <p class="lead">Help, FAQs, and how to reach us.</p>
+      <p class="kicker">6pm support</p>
+      <h1>Help with 6pm</h1>
+      <p class="lead">FAQs and how to reach us</p>
 
       <div class="contact">
-        <div class="label">Email us anytime</div>
+        <div class="label">Email</div>
         <a href="mailto:jagib07@gmail.com" class="email">jagib07@gmail.com</a>
-        <p class="reply">We typically reply within 24 hours.</p>
+        <p class="reply">We typically reply within 24 hours</p>
       </div>
 
       <h2>Frequently asked questions</h2>
@@ -133,7 +140,7 @@
 
       <div class="faq-item">
         <h3>Why can't I open my blocked apps?</h3>
-        <p>That's the point. 6pm uses Apple's Screen Time API for real, system-level blocking. Between 6 PM and 6 AM, your selected apps are inaccessible. They unlock automatically at 6 AM.</p>
+        <p>6pm uses Apple's Screen Time API for system-level blocking. Between 6 PM and 6 AM, your selected apps are inaccessible. They unlock automatically at 6 AM.</p>
       </div>
 
       <div class="faq-item">
