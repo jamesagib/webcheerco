@@ -49,7 +49,7 @@ const jsonLd = {
       name: "WebCheer",
       url: "https://webcheer.co",
       logo: "https://webcheer.co/assets/webcheer-logo.png",
-      email: "jagib07@gmail.com",
+      email: "james@webcheer.co",
       telephone: "+1-714-299-9258",
       sameAs: ["https://instagram.com/webcheer.media"],
     },

@@ -513,12 +513,12 @@ export function VerticalPage({
                 </span>
               </Link>
               <a
-                href={`mailto:jagib07@gmail.com?subject=${encodeURIComponent(
+                href={`mailto:james@webcheer.co?subject=${encodeURIComponent(
                   `${titlePrefix} accessibility audit`
                 )}`}
                 className="cta-email"
               >
-                jagib07@gmail.com
+                james@webcheer.co
               </a>
             </div>
           </div>
