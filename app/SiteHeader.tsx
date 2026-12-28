@@ -137,7 +137,20 @@ export function SiteHeader({
         aria-label="Site navigation"
         hidden={!open}
         onClick={(e) => {
-          if ((e.target as HTMLElement).closest("a")) setOpen(false);
+          const link = (e.target as HTMLElement).closest("a");
+          if (!link) return;
+          setOpen(false);
+          const href = link.getAttribute("href") ?? "";
+          const hashIndex = href.indexOf("#");
+          if (hashIndex === -1) return;
+          const hash = href.slice(hashIndex);
+          const path = href.slice(0, hashIndex);
+          const samePage = path === "" || path === window.location.pathname;
+          if (!samePage || window.location.hash !== hash) return;
+          e.preventDefault();
+          const target = document.querySelector(hash);
+          const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          target?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
         }}
       >
         <nav className="mobile-drawer-links" aria-label="Primary">
