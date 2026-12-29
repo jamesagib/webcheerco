@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { loadPublicAsset } from "./load-public-asset";
 
 export const runtime = "nodejs";
 export const alt = "More booked jobs for local crews.";
@@ -28,7 +27,7 @@ export default async function OpengraphImage() {
   const [tightRegular, tightBold, logoBuf] = await Promise.all([
     loadFont("Inter Tight", 400),
     loadFont("Inter Tight", 700),
-    readFile(join(process.cwd(), "public/assets/webcheer-wordmark.png")),
+    loadPublicAsset("assets/webcheer-wordmark.png"),
   ]);
   const logoSrc = `data:image/png;base64,${logoBuf.toString("base64")}`;
 
