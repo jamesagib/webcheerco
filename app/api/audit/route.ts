@@ -47,7 +47,17 @@ export async function GET(req: NextRequest) {
         { status: 502 }
       );
     }
-    const data = await res.json();
+    const data = (await res.json()) as {
+      lighthouseResult?: {
+        categories?: Record<
+          string,
+          { score?: number | null; auditRefs?: AuditRef[] }
+        >;
+        audits?: Record<string, LhAudit>;
+        finalUrl?: string;
+      };
+      analysisUTCTimestamp?: string;
+    };
     const cats = data?.lighthouseResult?.categories ?? {};
     const audits = data?.lighthouseResult?.audits ?? {};
     return Response.json(

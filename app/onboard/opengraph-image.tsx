@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { loadPublicAsset } from "../load-public-asset";
 
 export const runtime = "nodejs";
 export const alt = "WebCheer Media — AI Office Install Onboarding";
@@ -31,7 +30,7 @@ export default async function OpengraphImage() {
       loadFont("Inter", 400),
       loadFont("Inter", 500),
       loadFont("Instrument Serif", 400, true),
-      readFile(join(process.cwd(), "public/assets/webcheer-media-mark.png")),
+      loadPublicAsset("assets/webcheer-media-mark.png"),
     ]);
   const logoSrc = `data:image/png;base64,${logoBuf.toString("base64")}`;
 
