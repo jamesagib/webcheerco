@@ -90,9 +90,9 @@ export function AuditTool() {
     setLoading(true);
     try {
       const res = await fetch(`/api/audit?url=${encodeURIComponent(target)}`);
-      const data = await res.json();
+      const data = (await res.json()) as Result & { error?: string };
       if (!res.ok) throw new Error(data?.error ?? "Audit failed");
-      setResult(data as Result);
+      setResult(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Audit failed");
     } finally {

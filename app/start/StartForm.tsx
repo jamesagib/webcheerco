@@ -42,7 +42,7 @@ export function StartForm() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ name, email, site, message, source }),
       });
-      const data = await res.json().catch(() => ({}));
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) {
         setError(data?.error || "Couldn't send. Try again.");
         setStatus("error");

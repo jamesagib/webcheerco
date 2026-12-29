@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  images: {
+    // Serve original files. Cloudflare Images is not required for this site.
+    unoptimized: true,
+  },
   async rewrites() {
     return [
       { source: "/6pm", destination: "/6pm/index.html" },
@@ -17,3 +21,6 @@ const nextConfig = {
 };
 
 export default nextConfig;
+
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+initOpenNextCloudflareForDev();
