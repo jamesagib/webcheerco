@@ -3,19 +3,18 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 export const runtime = "nodejs";
-export const alt = "The 1-Day In-Office AI Install for Remodelers";
+export const alt = "AI office install in one day";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const BG = "#F1ECE3";
-const INK = "#14130F";
-const INK_2 = "rgba(20, 19, 15, 0.7)";
+const BG = "#FAF8F4";
+const INK = "#12110E";
+const MUTED = "#5C584F";
 const ACCENT = "#1FA7EE";
 
-async function loadFont(family: string, weight: number, italic = false) {
-  const variant = italic ? `ital,wght@1,${weight}` : `wght@${weight}`;
+async function loadFont(family: string, weight: number) {
   const cssRes = await fetch(
-    `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, "+")}:${variant}&display=swap`,
+    `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, "+")}:wght@${weight}&display=swap`,
     { headers: { "User-Agent": "Mozilla/5.0" } }
   );
   const css = await cssRes.text();
@@ -26,13 +25,11 @@ async function loadFont(family: string, weight: number, italic = false) {
 }
 
 export default async function OpengraphImage() {
-  const [interRegular, interMedium, instrumentItalic, logoBuf] =
-    await Promise.all([
-      loadFont("Inter", 400),
-      loadFont("Inter", 500),
-      loadFont("Instrument Serif", 400, true),
-      readFile(join(process.cwd(), "public/assets/webcheer-media-mark.png")),
-    ]);
+  const [tightRegular, tightBold, logoBuf] = await Promise.all([
+    loadFont("Inter Tight", 500),
+    loadFont("Inter Tight", 700),
+    readFile(join(process.cwd(), "public/assets/webcheer-wordmark.png")),
+  ]);
   const logoSrc = `data:image/png;base64,${logoBuf.toString("base64")}`;
 
   return new ImageResponse(
@@ -45,19 +42,13 @@ export default async function OpengraphImage() {
           flexDirection: "column",
           background: BG,
           padding: "64px 72px",
-          fontFamily: "Inter",
+          fontFamily: "Inter Tight",
           color: INK,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+        <div style={{ display: "flex", alignItems: "center" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={logoSrc}
-            alt="WebCheer Media"
-            width={56}
-            height={56}
-            style={{ borderRadius: 12 }}
-          />
+          <img src={logoSrc} alt="WebCheer" height={40} />
         </div>
 
         <div
@@ -66,57 +57,39 @@ export default async function OpengraphImage() {
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
-            gap: 28,
-            maxWidth: 980,
+            gap: 24,
           }}
         >
           <div
             style={{
               display: "flex",
-              fontSize: 22,
+              fontSize: 24,
               fontWeight: 500,
-              letterSpacing: 0.2,
-              color: INK_2,
+              color: MUTED,
             }}
           >
-            For kitchen and bath remodelers
+            Kitchen and bath remodelers
           </div>
           <div
             style={{
               display: "flex",
-              flexDirection: "column",
-              fontSize: 64,
-              lineHeight: 1.05,
-              letterSpacing: -2.2,
-              fontWeight: 500,
-              gap: 8,
+              fontSize: 72,
+              lineHeight: 0.95,
+              letterSpacing: -3,
+              fontWeight: 700,
             }}
           >
-            <div style={{ display: "flex" }}>The 1-Day In-Office</div>
-            <div
-              style={{
-                display: "flex",
-                fontFamily: "Instrument Serif",
-                fontStyle: "italic",
-                fontWeight: 400,
-                color: ACCENT,
-                letterSpacing: -1.8,
-              }}
-            >
-              AI Install
-            </div>
+            AI office install in one day
+            <span style={{ color: ACCENT }}>.</span>
           </div>
           <div
             style={{
               display: "flex",
               fontSize: 28,
-              lineHeight: 1.35,
-              color: INK_2,
-              maxWidth: 860,
+              color: MUTED,
             }}
           >
-            Installed live at your desk. Lead replies, estimate follow-ups, and a
-            daily briefing running before James leaves.
+            $4,000 flat
           </div>
         </div>
       </div>
@@ -124,14 +97,8 @@ export default async function OpengraphImage() {
     {
       ...size,
       fonts: [
-        { name: "Inter", data: interRegular, weight: 400, style: "normal" },
-        { name: "Inter", data: interMedium, weight: 500, style: "normal" },
-        {
-          name: "Instrument Serif",
-          data: instrumentItalic,
-          weight: 400,
-          style: "italic",
-        },
+        { name: "Inter Tight", data: tightRegular, weight: 500, style: "normal" },
+        { name: "Inter Tight", data: tightBold, weight: 700, style: "normal" },
       ],
     }
   );
