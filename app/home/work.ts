@@ -29,4 +29,11 @@ export const work: WorkItem[] = [
     image: "/home/work-mpcgold.webp",
     alt: "MPC Gold site",
   },
+  {
+    name: "Onyx Exterior Services",
+    href: "https://onyxexteriorservices.com",
+    kind: "Website",
+    image: "/home/work-onyx.webp",
+    alt: "Onyx Exterior Services website",
+  },
 ];

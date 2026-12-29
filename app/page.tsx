@@ -156,7 +156,7 @@ export default function Home() {
               </a>
             </div>
             <div className="home-hero-shots">
-              {work.map((item, index) => (
+              {work.slice(0, 3).map((item, index) => (
                 <a
                   key={item.href}
                   href={item.href}
@@ -239,7 +239,7 @@ export default function Home() {
                         alt={item.alt}
                         width={1440}
                         height={900}
-                        sizes="(max-width: 900px) 100vw, 30vw"
+                        sizes="(max-width: 900px) 100vw, 50vw"
                       />
                     </span>
                     <span className="home-work-kind">{item.kind}</span>
