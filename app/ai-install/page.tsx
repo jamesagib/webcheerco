@@ -76,6 +76,176 @@ const DOES = [
   },
 ];
 
+const ALSO = [
+  {
+    title: "Email drafts",
+    line: "Flags what matters, drafts replies to approve",
+    icon: "mail",
+  },
+  {
+    title: "Calendar booking",
+    line: "Books estimates, reminders set at install",
+    icon: "calendar",
+  },
+  {
+    title: "Phone calls",
+    line: "Confirms appointments, set up at install",
+    icon: "phone",
+  },
+  {
+    title: "Meeting notes",
+    line: "Joins calls, sends notes and actions",
+    icon: "meet",
+  },
+  {
+    title: "Proposals and estimates",
+    line: "Turns notes or voice memos into drafts",
+    icon: "doc",
+  },
+  {
+    title: "Job tracker",
+    line: "Keeps leads, jobs, and follow-ups current",
+    icon: "sheet",
+  },
+  {
+    title: "Review requests",
+    line: "Drafts review texts for you to approve",
+    icon: "star",
+  },
+  {
+    title: "Weekly reports",
+    line: "Weekly leads, estimates, and open quotes",
+    icon: "chart",
+  },
+  {
+    title: "Web research",
+    line: "Looks up permits, suppliers, and specs",
+    icon: "search",
+  },
+  {
+    title: "Reminders and to-dos",
+    line: "Remind me Friday to call the Garcias",
+    icon: "bell",
+  },
+  {
+    title: "Texts you back",
+    line: "Text a task and it handles it",
+    icon: "chat",
+  },
+  {
+    title: "Social posts",
+    line: "Drafts job posts for you to approve",
+    icon: "image",
+  },
+] as const;
+
+function AlsoIcon({ name }: { name: (typeof ALSO)[number]["icon"] }) {
+  const common = {
+    viewBox: "0 0 24 24",
+    width: 18,
+    height: 18,
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.5,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true,
+  };
+
+  if (name === "mail") {
+    return (
+      <svg {...common}>
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="m4 7 8 6 8-6" />
+      </svg>
+    );
+  }
+  if (name === "calendar") {
+    return (
+      <svg {...common}>
+        <rect x="3" y="5" width="18" height="16" rx="2" />
+        <path d="M8 3v4M16 3v4M3 10h18" />
+      </svg>
+    );
+  }
+  if (name === "phone") {
+    return (
+      <svg {...common}>
+        <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.5-1.1a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z" />
+      </svg>
+    );
+  }
+  if (name === "meet") {
+    return (
+      <svg {...common}>
+        <rect x="3" y="6" width="13" height="12" rx="2" />
+        <path d="m16 10 5-3v10l-5-3" />
+      </svg>
+    );
+  }
+  if (name === "doc") {
+    return (
+      <svg {...common}>
+        <path d="M7 3h7l5 5v13H7z" />
+        <path d="M14 3v5h5M9 13h6M9 17h4" />
+      </svg>
+    );
+  }
+  if (name === "sheet") {
+    return (
+      <svg {...common}>
+        <rect x="4" y="4" width="16" height="16" rx="2" />
+        <path d="M4 10h16M4 15h16M10 4v16" />
+      </svg>
+    );
+  }
+  if (name === "star") {
+    return (
+      <svg {...common}>
+        <path d="m12 3 2.4 5.4L20 9.2l-4 4.1.9 5.7L12 16.8 7.1 19l.9-5.7-4-4.1 5.6-.8Z" />
+      </svg>
+    );
+  }
+  if (name === "chart") {
+    return (
+      <svg {...common}>
+        <path d="M4 19V5M4 19h16" />
+        <path d="M8 15v-4M12 15V8M16 15v-6" />
+      </svg>
+    );
+  }
+  if (name === "search") {
+    return (
+      <svg {...common}>
+        <circle cx="11" cy="11" r="6" />
+        <path d="m20 20-3.5-3.5" />
+      </svg>
+    );
+  }
+  if (name === "bell") {
+    return (
+      <svg {...common}>
+        <path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15Z" />
+        <path d="M10 20h4" />
+      </svg>
+    );
+  }
+  if (name === "chat") {
+    return (
+      <svg {...common}>
+        <path d="M5 5h14v10H8l-3 3Z" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...common}>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <circle cx="9" cy="10" r="1.5" />
+      <path d="m21 16-5-5-8 8" />
+    </svg>
+  );
+}
+
 const BONUSES = [
   "1-page cheat sheet",
   "Remodeler follow-up templates",
@@ -189,6 +359,25 @@ export default function AiInstallPage() {
                     />
                   )}
                   <p>{item.caption}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="ai-section" id="also" aria-labelledby="also-title">
+          <div className="wrap">
+            <div className="ai-section-head">
+              <h2 id="also-title">What else it handles</h2>
+            </div>
+            <ul className="ai-also-grid">
+              {ALSO.map((item) => (
+                <li key={item.title}>
+                  <span className="ai-also-icon">
+                    <AlsoIcon name={item.icon} />
+                  </span>
+                  <h3>{item.title}</h3>
+                  <p>{item.line}</p>
                 </li>
               ))}
             </ul>

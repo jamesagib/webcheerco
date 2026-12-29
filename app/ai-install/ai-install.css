@@ -3,6 +3,7 @@
 }
 
 .ai-page #does,
+.ai-page #also,
 .ai-page #timeline,
 .ai-page #price,
 .ai-page #book,
@@ -273,6 +274,46 @@ body:has(.ai-page) .lc_text-widget {
   border: 0;
 }
 
+.ai-also-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ai-also-grid li {
+  background: var(--home-card);
+  border: 1px solid var(--home-line);
+  border-radius: 20px;
+  padding: 16px;
+}
+
+.ai-also-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 12px;
+  color: var(--home-ink);
+}
+
+.ai-also-grid h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.ai-also-grid p {
+  margin: 0;
+  color: var(--home-muted);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
 .ai-bonus-list {
   grid-template-columns: repeat(2, 1fr);
 }
@@ -452,7 +493,8 @@ body:has(.ai-page) .lc_text-widget {
     grid-template-columns: 1fr;
   }
 
-  .ai-phone-grid {
+  .ai-phone-grid,
+  .ai-also-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -510,6 +552,7 @@ body:has(.ai-page) .lc_text-widget {
   }
 
   .ai-phone-grid,
+  .ai-also-grid,
   .ai-bonus-list {
     grid-template-columns: 1fr;
   }
