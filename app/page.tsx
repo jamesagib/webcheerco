@@ -1,10 +1,44 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { HomeAnimations } from "./HomeAnimations";
-import { AuditTool } from "./AuditTool";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
-import { StartForm } from "./start/StartForm";
-import { verticals, cities } from "./local/data";
+import { HomeBooking } from "./home/HomeBooking";
+import { work } from "./home/work";
+import "./home.css";
+
+const title = "WebCheer. Websites, ads, and content for local crews";
+const description =
+  "WebCheer builds websites, social content, Meta ads, and a one-day AI office install for local service businesses in Southern California.";
+const ogImage = "https://webcheer.co/opengraph-image";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    url: "https://webcheer.co",
+    siteName: "WebCheer",
+    type: "website",
+    images: [
+      {
+        url: ogImage,
+        width: 1200,
+        height: 630,
+        alt: "More booked jobs for local crews.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    creator: "@agibjames",
+    title,
+    description,
+    images: [ogImage],
+  },
+};
 
 const ArrowGlyph = () => (
   <svg
@@ -20,840 +54,284 @@ const ArrowGlyph = () => (
   </svg>
 );
 
-const LighthouseMetric = ({
-  label,
-  delay,
-}: {
-  label: string;
-  delay: number;
-}) => (
-  <div className="lh-metric">
-    <div className="lh-ring">
-      <svg viewBox="0 0 36 36" aria-hidden="true">
-        <circle className="lh-ring-bg" cx="18" cy="18" r="15.9" />
-        <circle
-          className="lh-ring-fg"
-          cx="18"
-          cy="18"
-          r="15.9"
-          style={{ animationDelay: `${delay}ms` }}
-        />
-      </svg>
-      <span
-        className="lh-num"
-        data-count-up
-        data-count-delay={String(delay)}
-      >
-        100
-      </span>
-    </div>
-    <span className="lh-label">{label}</span>
-  </div>
-);
+const services = [
+  {
+    num: "01",
+    title: "Websites",
+    line: "Design, build, ADA-friendly, and fast",
+    tags: ["Design", "Build", "ADA"],
+    href: "",
+  },
+  {
+    num: "02",
+    title: "Social",
+    line: "Reels and short-form that show the work",
+    tags: ["Reels", "Short-form"],
+    href: "",
+  },
+  {
+    num: "03",
+    title: "Meta ads",
+    line: "Lead campaigns, instant forms, and creative",
+    tags: ["Leads", "Creative"],
+    href: "",
+  },
+  {
+    num: "04",
+    title: "AI install",
+    line: "One day in your office, then it runs",
+    tags: ["One day", "In office"],
+    href: "/ai-install",
+  },
+];
 
-const HeroCinematic = () => (
-  <div className="cinematic-track" id="hero-cinematic">
-    <div className="cinematic-stage">
-      <div className="rebuild-progress" aria-hidden="true">
-        <div className="rebuild-progress-bar" />
-      </div>
+const steps = [
+  { num: "01", title: "Book a call", line: "Trade, city, and goal" },
+  { num: "02", title: "Map the work", line: "Site, content, ads, or AI" },
+  { num: "03", title: "Ship and run it", line: "You stay on the job" },
+];
 
-      <div className="rebuild-intro" aria-hidden="true">
-        <span className="rebuild-intro-eyebrow">Live demo</span>
-        <p className="rebuild-intro-headline">
-          An ordinary small-business site. <em>Scroll</em> to watch us rebuild it.
-        </p>
-      </div>
-
-      <div className="rebuild-grid">
-        <div className="rebuild-frame" aria-hidden="true">
-          <div className="rebuild-chrome">
-            <span className="rebuild-dot" />
-            <span className="rebuild-dot" />
-            <span className="rebuild-dot" />
-            <div className="rebuild-url">harbordental.com</div>
-          </div>
-
-          <div className="rebuild-site">
-            <div className="rebuild-site-top">
-              <div className="rebuild-logo">
-                <span className="rebuild-logo-star">★</span> Harbor Dental{" "}
-                <span className="rebuild-logo-star">★</span>
-              </div>
-              <nav className="rebuild-nav">
-                <a>Home</a>
-                <a>About Us</a>
-                <a>Our Services</a>
-                <a>Contact!</a>
-              </nav>
-              <a className="rebuild-site-call" href="#" tabIndex={-1}>
-                Book a visit
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-
-            <div className="rebuild-hero">
-              <div className="rebuild-hero-text">
-                <span className="rebuild-eyebrow">
-                  Family dentistry · Long Beach · since 1985
-                </span>
-                <h1 className="rebuild-h1">
-                  Welcome to Harbor Dental<span className="rebuild-h1-bang">!!!</span>
-                </h1>
-                <p className="rebuild-tagline">Family Dentistry • Since 1985</p>
-                <p className="rebuild-body">
-                  <span className="rebuild-body-bad">
-                    We are a family dental practice serving Long Beach for over 40 years.
-                    Schedule your appointment today!
-                  </span>
-                  <span className="rebuild-body-good">
-                    A family dental practice serving Long Beach for over forty years.
-                    New patients welcome.
-                  </span>
-                </p>
-                <a className="rebuild-cta" href="#" tabIndex={-1}>
-                  <span className="rebuild-cta-bad">Click Here For Appointment</span>
-                  <span className="rebuild-cta-good">Book a visit</span>
-                  <span className="rebuild-cta-arrow" aria-hidden="true">↗</span>
-                </a>
-              </div>
-
-              <div className="rebuild-image">
-                <div className="rebuild-image-broken" aria-hidden="true">
-                  <svg
-                    viewBox="0 0 64 48"
-                    width="40"
-                    height="32"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
-                    <rect x="4" y="4" width="56" height="40" rx="2" />
-                    <path d="M 4 36 L 22 22 L 36 32 L 50 18 L 60 26" />
-                    <circle cx="20" cy="16" r="3" />
-                  </svg>
-                  <span>image_dr_smith.JPG</span>
-                </div>
-                <div className="rebuild-image-loaded" aria-hidden="true">
-                  <svg
-                    className="rebuild-illust"
-                    viewBox="0 0 240 180"
-                    preserveAspectRatio="xMidYMid slice"
-                  >
-                    <defs>
-                      <linearGradient id="dental-bg" x1="0%" y1="100%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#D8C8A4" />
-                        <stop offset="55%" stopColor="#E8D7B8" />
-                        <stop offset="100%" stopColor="#F0E5CC" />
-                      </linearGradient>
-                      <radialGradient id="dental-bokeh-warm" cx="22%" cy="34%" r="42%">
-                        <stop offset="0%" stopColor="rgba(252, 232, 196, 0.95)" />
-                        <stop offset="100%" stopColor="rgba(252, 232, 196, 0)" />
-                      </radialGradient>
-                      <radialGradient id="dental-bokeh-cool" cx="78%" cy="68%" r="42%">
-                        <stop offset="0%" stopColor="rgba(180, 208, 220, 0.55)" />
-                        <stop offset="100%" stopColor="rgba(180, 208, 220, 0)" />
-                      </radialGradient>
-                      <radialGradient id="dental-rim" cx="50%" cy="50%" r="50%">
-                        <stop offset="92%" stopColor="rgba(0, 0, 0, 0)" />
-                        <stop offset="100%" stopColor="rgba(0, 0, 0, 0.12)" />
-                      </radialGradient>
-                    </defs>
-                    <rect width="240" height="180" fill="url(#dental-bg)" />
-                    <rect width="240" height="180" fill="url(#dental-bokeh-warm)" />
-                    <rect width="240" height="180" fill="url(#dental-bokeh-cool)" />
-                    <rect width="240" height="180" fill="url(#dental-rim)" />
-                    {/* editorial accent — small frame mark in the corner */}
-                    <rect x="14" y="14" width="22" height="1.6" fill="#1FA7EE" opacity="0.85" />
-                    <rect x="14" y="14" width="1.6" height="22" fill="#1FA7EE" opacity="0.85" />
-                  </svg>
-                </div>
-                <p className="rebuild-image-caption">
-                  Dr. Smith greeting a young patient on her first visit.
-                </p>
-              </div>
-            </div>
-
-            <ul className="rebuild-services" aria-hidden="true">
-              <li>Cleanings</li>
-              <li>Cosmetic</li>
-              <li>Family</li>
-              <li>Emergency</li>
-              <li>Insurance accepted</li>
-            </ul>
-
-            <div className="rebuild-foot">
-              <span className="rebuild-foot-item">
-                <span className="rebuild-foot-glyph">📞</span>
-                <span>(562) 555-0142</span>
-              </span>
-              <span className="rebuild-foot-item">
-                <span className="rebuild-foot-glyph">⏱</span>
-                <span>Mon – Fri · 8 — 5</span>
-              </span>
-              <span className="rebuild-foot-item">
-                <span className="rebuild-foot-glyph">📍</span>
-                <span>1234 Atlantic Ave, Long Beach</span>
-              </span>
-            </div>
-          </div>
-
-          {/* Issue callouts — fade out as their fix lands */}
-          <span className="rebuild-issue" data-fix="typography">
-            <span className="rebuild-issue-dot" />
-            <span className="rebuild-issue-text">Comic Sans + decoration</span>
-          </span>
-          <span className="rebuild-issue" data-fix="contrast">
-            <span className="rebuild-issue-dot" />
-            <span className="rebuild-issue-text">Contrast 1.7 : 1 — fail</span>
-          </span>
-          <span className="rebuild-issue" data-fix="imagery">
-            <span className="rebuild-issue-dot" />
-            <span className="rebuild-issue-text">Missing alt text</span>
-          </span>
-          <span className="rebuild-issue" data-fix="touch">
-            <span className="rebuild-issue-dot" />
-            <span className="rebuild-issue-text">Tap target 14 px</span>
-          </span>
-        </div>
-
-        <aside className="rebuild-side" aria-hidden="true">
-          <span className="rebuild-side-eyebrow">Live rebuild</span>
-          <ol className="rebuild-stages-list">
-            <li data-stage-row="1"><span className="rebuild-stage-num">— 01</span> Typography</li>
-            <li data-stage-row="2"><span className="rebuild-stage-num">— 02</span> Contrast</li>
-            <li data-stage-row="3"><span className="rebuild-stage-num">— 03</span> Imagery &amp; alt</li>
-            <li data-stage-row="4"><span className="rebuild-stage-num">— 04</span> Touch &amp; focus</li>
-            <li data-stage-row="5"><span className="rebuild-stage-num">— 05</span> Lighthouse</li>
-          </ol>
-          <div className="rebuild-score">
-            <span className="rebuild-score-num" data-rebuild-score>32</span>
-            <span className="rebuild-score-label">/ 100 · Lighthouse</span>
-          </div>
-        </aside>
-      </div>
-
-      <div className="rebuild-cue" aria-hidden="true">
-        <span className="rebuild-cue-arrow">↓</span>
-        <span className="rebuild-cue-label">Scroll to rebuild</span>
-      </div>
-
-      <div className="rebuild-summary">
-        <p>
-          Five fixes. Overnight. Lighthouse{" "}
-          <em>32&nbsp;→&nbsp;100</em>.
-        </p>
-        <a href="#contact" className="btn">
-          Get your free demo
-          <span className="arrow" aria-hidden="true">
-            <ArrowGlyph />
-          </span>
-        </a>
-      </div>
-    </div>
-  </div>
-);
-
-const marqueeItems = [
-  "Free demo by the next morning",
-  "$100 a month, no upfront cost",
-  "Hosting and updates included",
-  "Built to WCAG 2.1 AA",
-  "No overlay widgets",
-  "Mobile-first rebuilds",
+const faqs = [
+  {
+    q: "Who is this for?",
+    a: "Local service businesses in Orange County, LA, and the Inland Empire.",
+  },
+  {
+    q: "What do you do?",
+    a: "Websites, social and short-form, Meta ads, and the 1-Day In-Office AI Install.",
+  },
+  {
+    q: "How do we start?",
+    a: "Book a call. We talk through the work, then send a clear next step.",
+  },
 ];
 
 export default function Home() {
   return (
-    <>
+    <div className="home">
       <HomeAnimations />
+      <a className="home-skip" href="#main">
+        Skip to content
+      </a>
       <SiteHeader
         links={[
-          { href: "#services", label: "Services" },
-          { href: "#why", label: "Why it matters" },
-          { href: "#process", label: "Process" },
-          { href: "/audit", label: "Free audit" },
-          { href: "#faq", label: "FAQ" },
+          { href: "/#services", label: "Services" },
+          { href: "/#work", label: "Work" },
+          { href: "/#process", label: "Process" },
+          { href: "/ai-install", label: "AI install" },
         ]}
-        contactHref="#contact"
+        contactHref="/#book"
+        ctaLabel="Book a call"
       />
 
       <main id="main">
-
-      {/* HERO */}
-      <section className="hero" id="hero">
-        <div className="wrap">
-          <h1 className="display hero-headline">
-            Websites that work for <em className="accent">everyone.</em>
-          </h1>
-
-          <div className="hero-bottom">
-            <p className="hero-lede">
-              Send us your current site. We&apos;ll rebuild it overnight, faster,
-              mobile-friendly and built to WCAG 2.1 AA, and send you a link to see it.
-              If you like it, it&apos;s $100 a month with no upfront cost.
+        <section className="home-hero" id="hero">
+          <div className="wrap home-hero-inner">
+            <p className="home-kicker">Yorba Linda studio for SoCal trades</p>
+            <h1 className="home-hero-title">
+              More booked jobs
+              <br />
+              for local crews
+              <span className="home-period" aria-hidden="true">
+                .
+              </span>
+            </h1>
+            <p className="home-hero-sub">
+              Websites, reels, Meta ads,
+              <br />
+              and a one-day AI install
             </p>
-            <div className="hero-cta-stack">
-              <a href="#contact" className="btn">
-                Get your free demo
+            <div className="home-hero-actions">
+              <a href="#book" className="btn">
+                Book a call
                 <span className="arrow" aria-hidden="true">
                   <ArrowGlyph />
                 </span>
               </a>
-              <a href="#rebuild" className="btn btn-ghost">
-                See it in action
+              <a href="#work" className="btn btn-ghost">
+                See work
                 <span className="arrow" aria-hidden="true">
                   <ArrowGlyph />
                 </span>
               </a>
             </div>
-          </div>
-        </div>
-
-        <div className="hero-marquee">
-          <div className="marquee-track">
-            {[...marqueeItems, ...marqueeItems].map((label, i) => (
-              <span key={i}>{label}</span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* REBUILD CINEMATIC */}
-      <section className="rebuild-section" id="rebuild">
-        <HeroCinematic />
-      </section>
-
-      {/* SERVICES */}
-      <section className="services" id="services">
-        <div className="wrap">
-          <div className="section-label">
-            <span className="eyebrow">Services</span>
-            <span className="num">01</span>
-          </div>
-
-          <div className="services-head">
-            <h2 className="display">
-              A rebuilt website, and the care to keep it working
-            </h2>
-            <p className="sub">
-              We rebuild outdated small-business sites for phones, speed and
-              accessibility, then host and look after them for one monthly price.
-            </p>
-          </div>
-
-          <div className="services-grid">
-            <article className="service-card reveal">
-              <div className="card-top">
-                <span className="card-cat">Service</span>
-                <span className="card-num italic">— 01</span>
-              </div>
-              <div className="service-visual" aria-hidden="true">
-                <div className="visual-redesign">
-                  <div className="vr-before">
-                    <div className="vr-bar">
-                      <i /><i /><i />
-                    </div>
-                    <div className="vr-before-body">
-                      <div className="vr-bf-line a" />
-                      <div className="vr-bf-line b" />
-                      <div className="vr-bf-line c" />
-                      <div className="vr-bf-block" />
-                    </div>
-                    <span className="vr-tag">Before</span>
-                  </div>
-                  <div className="vr-after">
-                    <div className="vr-bar light">
-                      <i /><i /><i />
-                      <span className="vr-url">studio.com</span>
-                    </div>
-                    <div className="vr-after-body">
-                      <div className="vr-nav">
-                        <span className="vr-logo">
-                          <em>S</em>tudio
-                        </span>
-                        <span className="vr-nav-items">
-                          <span /><span /><span />
-                        </span>
-                      </div>
-                      <div className="vr-hero">
-                        <div className="vr-hero-text">
-                          <span className="vr-eyebrow" />
-                          <span className="vr-headline a" />
-                          <span className="vr-headline b" />
-                          <span className="vr-body a" />
-                          <span className="vr-body b" />
-                          <span className="vr-cta" />
-                        </div>
-                        <div className="vr-hero-art">
-                          <span className="vr-art-circle" />
-                          <span className="vr-art-square" />
-                        </div>
-                      </div>
-                    </div>
-                    <span className="vr-tag accent">After</span>
-                  </div>
-                </div>
-              </div>
-              <h3>
-                Website redesign
-              </h3>
-              <p>
-                We rebuild your site from what&apos;s already there: fast, mobile-first and
-                easy to call or book from. You see it before you pay anything.
-              </p>
-              <a href="#contact" className="card-link">
-                Get your free demo
-              </a>
-            </article>
-
-            <article className="service-card dark reveal">
-              <div className="card-top">
-                <span className="card-cat">Service</span>
-                <span className="card-num italic">— 02</span>
-              </div>
-              <div className="service-visual" aria-hidden="true">
-                <div className="visual-lighthouse">
-                  <div className="lh-grid">
-                    <LighthouseMetric label="Performance" delay={200} />
-                    <LighthouseMetric label="Accessibility" delay={400} />
-                    <LighthouseMetric label="Best Practices" delay={600} />
-                    <LighthouseMetric label="SEO" delay={800} />
-                  </div>
-                </div>
-              </div>
-              <h3>
-                ADA accessibility
-              </h3>
-              <p>
-                Every rebuild meets WCAG 2.1 AA in the code itself, with no overlay
-                widgets, and gets checked again as part of your monthly plan.
-              </p>
-              <a href="/audit" className="card-link">
-                Check your site’s score
-              </a>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      {/* CUT SCENE */}
-      <section className="cut-scene" id="cut-scene" aria-label="Most small-business sites fail accessibility — we fix that.">
-        <div className="cut-stage">
-          <div className="cut-context">
-            <span className="eyebrow">— What most sites claim</span>
-          </div>
-
-          <div className="cut-canvas" aria-hidden="true">
-            <div className="cut-card">
-              <span className="cut-card-title">
-                Our site is<br />accessible to<br />everyone.
-              </span>
-              <span className="cut-card-strike" />
-              <div className="cut-card-stripes">
-                <span /><span /><span /><span />
-              </div>
-              <span className="cut-card-stamp">FALSE!</span>
-            </div>
-
-            <svg
-              className="cut-scissors"
-              viewBox="0 0 240 110"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <circle cx="28" cy="28" r="18" />
-              <circle cx="28" cy="82" r="18" />
-              <path d="M 46 36 L 88 50" />
-              <path d="M 46 74 L 88 60" />
-              <circle cx="92" cy="55" r="5" fill="currentColor" />
-              <path d="M 92 55 L 226 28" />
-              <path d="M 92 55 L 226 82" />
-            </svg>
-          </div>
-
-          <div className="cut-reveal">
-            <span className="cut-reveal-eyebrow">Built to WCAG 2.1 AA</span>
-            <span className="cut-reveal-big">
-              We make it <em>true.</em>
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* WHY IT MATTERS */}
-      <section className="why" id="why">
-        <div className="wrap">
-          <div className="section-label">
-            <span className="eyebrow">Why it matters</span>
-            <span className="num">02</span>
-          </div>
-
-          <div className="why-head">
-            <h2 className="display">
-              Accessibility isn&apos;t a checkbox, it&apos;s more of your customers
-            </h2>
-          </div>
-
-          <div className="why-grid">
-            <div className="why-item reveal">
-              <div className="why-num"><em data-count-up>27</em>%</div>
-              <div className="why-label">of US adults live with a disability.</div>
-              <p className="why-desc">
-                Roughly 70 million people whose needs your site should serve from day one.
-              </p>
-              <span className="why-source">CDC · 2024</span>
-            </div>
-            <div className="why-item reveal">
-              <div className="why-num"><em data-count-up>4,061</em></div>
-              <div className="why-label">ADA web lawsuits filed in 2024.</div>
-              <p className="why-desc">
-                Federal &amp; state ADA digital accessibility filings continue trending up
-                year over year.
-              </p>
-              <span className="why-source">UsableNet · 2024</span>
-            </div>
-            <div className="why-item reveal">
-              <div className="why-num"><em data-count-up>50</em>%</div>
-              <div className="why-label">
-                of WCAG best-practices double as SEO wins.
-              </div>
-              <p className="why-desc">
-                Alt text, semantic markup, headings — accessibility and search benefit from
-                the same craft.
-              </p>
-              <span className="why-source">Web.dev guidance</span>
+            <div className="home-hero-shots">
+              {work.map((item, index) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`home-hero-shot home-hero-shot-${index + 1}`}
+                >
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    width={1440}
+                    height={900}
+                    sizes="(max-width: 900px) 78vw, 30vw"
+                  />
+                </a>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* AUDIT TOOL */}
-      <section className="audit-section" id="audit">
-        <div className="wrap">
-          <div className="section-label">
-            <span className="eyebrow">Try it now</span>
-            <span className="num">★</span>
-          </div>
-          <div className="audit-head">
-            <h2 className="display">
-              Run a free audit on your site
-            </h2>
-            <p className="sub">
-              Drop in your URL — we pull live accessibility, performance, best-practices,
-              and SEO scores in seconds via Google PageSpeed Insights. No email required.
-            </p>
-          </div>
-          <AuditTool />
-
-          <p className="audit-page-link">
-            <a href="/audit">
-              See the full audit guide — what each score means, how it works, and FAQ <span aria-hidden="true">↗</span>
-            </a>
-          </p>
-
-          <aside className="audit-self" aria-label="WebCheer site self-audit">
-            <span className="audit-self-eyebrow">For reference — this site</span>
-            <div className="audit-self-scores">
-              <span><em>100</em> Accessibility</span>
-              <span><em>99</em> Performance</span>
-              <span><em>100</em> Best&nbsp;practices</span>
-              <span><em>100</em> SEO</span>
-            </div>
-            <span className="audit-self-meta">Lighthouse · Mobile · Apr 2026</span>
-          </aside>
-        </div>
-      </section>
-
-      {/* CLIENTS */}
-      <section className="clients" id="clients">
-        <div className="wrap">
-          <div className="clients-head">
-            <span className="eyebrow">Recent rebuilds</span>
-            <h2 className="display">
-              Local businesses we&apos;ve rebuilt
-            </h2>
-          </div>
-
-          <div className="logo-row clients-row-3">
-            <a
-              href="https://www.milikinsurance.com"
-              target="_blank"
-              rel="noopener"
-              className="logo-cell client-cell"
-            >
-              <span className="logo-name">
-                Milik <em>&amp; Associates</em>
-              </span>
-              <span className="client-meta">
-                milikinsurance.com{" "}
-                <span className="client-arrow" aria-hidden="true">↗</span>
-              </span>
-            </a>
-            <a
-              href="https://www.thebbqhq.com"
-              target="_blank"
-              rel="noopener"
-              className="logo-cell client-cell"
-            >
-              <span className="logo-name">
-                The BBQ <em>HQ</em>
-              </span>
-              <span className="client-meta">
-                thebbqhq.com{" "}
-                <span className="client-arrow" aria-hidden="true">↗</span>
-              </span>
-            </a>
-            <a
-              href="https://mpcgold.com"
-              target="_blank"
-              rel="noopener"
-              className="logo-cell client-cell"
-            >
-              <span className="logo-name">
-                MPC <em>Gold</em>
-              </span>
-              <span className="client-meta">
-                mpcgold.com{" "}
-                <span className="client-arrow" aria-hidden="true">↗</span>
-              </span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* PROCESS */}
-      <section className="process" id="process">
-        <div className="wrap">
-          <div className="section-label">
-            <span className="eyebrow">Process</span>
-            <span className="num">03</span>
-          </div>
-
-          <div className="process-head">
-            <h2 className="display">
-              From your current site to a new one overnight
-            </h2>
-            <p className="sub">
-              No discovery decks and no long timelines. You send a link, we send back a
-              working version of your new site.
-            </p>
-          </div>
-
-          <div className="process-list">
-            <div className="process-step">
-              <span className="num">— 01</span>
-              <h3>
-                Send your site
-              </h3>
-              <p>
-                Fill out the form with your current website. It takes a minute and
-                there&apos;s nothing to pay.
+        <section className="home-section" id="services">
+          <div className="wrap">
+            <div className="home-section-head reveal">
+              <div>
+                <p className="home-kicker">Services</p>
+                <h2>Four ways we help</h2>
+              </div>
+              <p className="home-section-note">
+                Pick one service, or run them together
               </p>
             </div>
-            <div className="process-step">
-              <span className="num">— 02</span>
-              <h3>
-                See your demo
-              </h3>
-              <p>
-                We rebuild it overnight and send you a link to the new version by the next
-                morning. Tell us anything you&apos;d change.
-              </p>
+            <div className="home-service-grid">
+              {services.map((service) => {
+                const inner = (
+                  <>
+                    <span className="home-service-num">{service.num}</span>
+                    <h3>{service.title}</h3>
+                    <p>{service.line}</p>
+                    <ul className="home-tags">
+                      {service.tags.map((tag) => (
+                        <li key={tag}>{tag}</li>
+                      ))}
+                    </ul>
+                  </>
+                );
+                return service.href.startsWith("/") ? (
+                  <Link
+                    key={service.num}
+                    href={service.href}
+                    className="home-service-card reveal"
+                  >
+                    {inner}
+                  </Link>
+                ) : (
+                  <article key={service.num} className="home-service-card reveal">
+                    {inner}
+                  </article>
+                );
+              })}
             </div>
-            <div className="process-step">
-              <span className="num">— 03</span>
-              <h3>
-                Go live
-              </h3>
-              <p>
-                Keep it for $100 a month on a 12-month plan, with hosting, updates and
-                accessibility checks included. No upfront cost.
-              </p>
+          </div>
+        </section>
+
+        <section className="home-section" id="work">
+          <div className="wrap">
+            <div className="home-section-head reveal">
+              <div>
+                <p className="home-kicker">Work</p>
+                <h2>Recent work</h2>
+              </div>
+              <p className="home-section-note">Open a live site</p>
+            </div>
+            <ul className="home-work">
+              {work.map((item) => (
+                <li key={item.href} className="reveal">
+                  <a href={item.href} target="_blank" rel="noopener noreferrer">
+                    <span className="home-work-shot">
+                      <Image
+                        src={item.image}
+                        alt={item.alt}
+                        width={1440}
+                        height={900}
+                        sizes="(max-width: 900px) 100vw, 30vw"
+                      />
+                    </span>
+                    <span className="home-work-kind">{item.kind}</span>
+                    <span className="home-work-name">{item.name}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="home-section" id="process">
+          <div className="wrap">
+            <div className="home-section-head reveal">
+              <div>
+                <p className="home-kicker">Process</p>
+                <h2>Call, plan, launch</h2>
+              </div>
+              <p className="home-section-note">Three steps, then we run it</p>
+            </div>
+            <ol className="home-process">
+              {steps.map((step) => (
+                <li key={step.num} className="reveal">
+                  <span className="home-process-num">{step.num}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.line}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="home-ai" id="ai-install">
+          <div className="wrap">
+            <div className="home-ai-panel reveal">
+              <Image
+                src="/assets/webcheer-mark-square.png"
+                alt=""
+                width={72}
+                height={72}
+              />
+              <div>
+                <p className="home-kicker home-kicker-on-dark">AI install</p>
+                <h2>One day in your office</h2>
+                <p>James sets up the assistant at your desk</p>
+              </div>
+              <Link href="/ai-install" className="btn home-ai-btn">
+                See the install
+                <span className="arrow" aria-hidden="true">
+                  <ArrowGlyph />
+                </span>
+              </Link>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
+        <section className="home-section" id="faq">
+          <div className="wrap">
+            <div className="home-section-head reveal">
+              <div>
+                <p className="home-kicker">FAQ</p>
+                <h2>Before the call</h2>
+              </div>
+            </div>
+            <div className="home-faq">
+              {faqs.map((item) => (
+                <details key={item.q} className="reveal">
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
 
-      {/* LOCAL PAGES */}
-      <section className="local-pages" id="local-pages">
-        <div className="wrap">
-          <div className="section-label">
-            <span className="eyebrow">Where we work</span>
-            <span className="num">04</span>
-          </div>
-
-          <div className="local-pages-head">
-            <h2 className="display">
-              Local pages by industry and city
-            </h2>
-            <p className="sub">
-              We&apos;re a Southern California studio. These pages cover the
-              specifics of ADA web litigation by industry and metro — what gets
-              cited, what we rebuild, and what your engagement actually looks
-              like in your city.
-            </p>
-          </div>
-
-          <div className="local-pages-grid">
-            {verticals.map((v) => (
-              <article className="local-pages-row" key={v.slug}>
-                <header className="local-pages-row-head">
-                  <h3>
-                    <Link href={`/${v.slug}`}>{v.name}</Link>
-                  </h3>
-                  <span className="local-pages-row-meta">
-                    {v.lawsuitCount.toLocaleString()} cases · 2025
-                  </span>
-                </header>
-                <ul className="local-pages-row-cities">
-                  {cities.map((c) => (
-                    <li key={c.slug}>
-                      <Link href={`/${v.slug}/${c.slug}`}>
-                        {c.name}
-                        <span aria-hidden="true"> ↗</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="faq" id="faq">
-        <div className="wrap">
-          <div className="section-label">
-            <span className="eyebrow">Questions</span>
-            <span className="num">05</span>
-          </div>
-          <div className="faq-head">
-            <h2 className="display">
-              Questions people ask before we start
-            </h2>
-          </div>
-          <div className="faq-list">
-            <details className="faq-item">
-              <summary>
-                <span>How long does it take?</span>
-                <span className="faq-icon" aria-hidden="true" />
-              </summary>
-              <div className="faq-answer">
-                <p>
-                  You get a link to your rebuilt site by the next morning after you send
-                  it. Once you say go, it can be live the same week.
-                </p>
+        <section className="home-book" id="book">
+          <div className="wrap">
+            <div className="home-book-panel">
+              <div className="reveal">
+                <p className="home-kicker">Book</p>
+                <h2>Pick a time</h2>
+                <p className="home-book-sub">A short call to see if we are a fit</p>
               </div>
-            </details>
-            <details className="faq-item">
-              <summary>
-                <span>How does pricing work?</span>
-                <span className="faq-icon" aria-hidden="true" />
-              </summary>
-              <div className="faq-answer">
-                <p>
-                  The demo is free and comes with no obligation. If you keep the site,
-                  it&apos;s $100 a month on a 12-month plan, covering hosting, updates and
-                  accessibility checks. There&apos;s no upfront cost.
-                </p>
+              <div className="reveal">
+                <HomeBooking />
               </div>
-            </details>
-            <details className="faq-item">
-              <summary>
-                <span>Why not an accessibility overlay widget?</span>
-                <span className="faq-icon" aria-hidden="true" />
-              </summary>
-              <div className="faq-answer">
-                <p>
-                  Overlays don&apos;t fix the underlying code, they add a script on top,
-                  and sites that rely on them are still named in ADA lawsuits. We build
-                  accessibility into the code itself, so the site works for people using
-                  screen readers and keyboards.
-                </p>
-              </div>
-            </details>
-            <details className="faq-item">
-              <summary>
-                <span>Who owns the site?</span>
-                <span className="faq-icon" aria-hidden="true" />
-              </summary>
-              <div className="faq-answer">
-                <p>
-                  WebCheer builds and hosts the site as part of your plan. If you want to
-                  own it outright, you can buy it any time for $1,500, minus $50 for every
-                  month you&apos;ve already paid.
-                </p>
-              </div>
-            </details>
-            <details className="faq-item">
-              <summary>
-                <span>What&apos;s included each month?</span>
-                <span className="faq-icon" aria-hidden="true" />
-              </summary>
-              <div className="faq-answer">
-                <p>
-                  Hosting, updates, accessibility checks, and up to 2 content changes a
-                  month, like new hours, photos or prices. Bigger changes are quoted
-                  separately.
-                </p>
-              </div>
-            </details>
-            <details className="faq-item">
-              <summary>
-                <span>Do I need to manage anything?</span>
-                <span className="faq-icon" aria-hidden="true" />
-              </summary>
-              <div className="faq-answer">
-                <p>
-                  No. We host and run the site for you. When something changes, send us
-                  a text or email and we make the update.
-                </p>
-              </div>
-            </details>
-            <details className="faq-item">
-              <summary>
-                <span>Do you guarantee rankings or protect against lawsuits?</span>
-                <span className="faq-icon" aria-hidden="true" />
-              </summary>
-              <div className="faq-answer">
-                <p>
-                  No. We build fast, accessible sites, but nobody can honestly promise
-                  search rankings or protection from ADA lawsuits.
-                </p>
-              </div>
-            </details>
+            </div>
           </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="cta-section" id="contact">
-        <div className="wrap">
-          <h2 className="display">
-            Make your site work for <em className="accent">everyone.</em>
-          </h2>
-          <p className="cta-lede">
-            Send us your current site. We&apos;ll email you a link to your rebuilt version
-            by the next morning, free to look at.
-          </p>
-          <div className="cta-form-wrap">
-            <StartForm />
-          </div>
-          <a href="mailto:james@webcheer.co" className="cta-email">
-            Or email james@webcheer.co
-          </a>
-        </div>
-      </section>
-
+        </section>
       </main>
 
       <SiteFooter />
-    </>
+    </div>
   );
 }

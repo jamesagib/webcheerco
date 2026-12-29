@@ -3,19 +3,18 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 export const runtime = "nodejs";
-export const alt = "WebCheer — Websites that work for everyone";
+export const alt = "More booked jobs for local crews.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const BG = "#F1ECE3";
+const BG = "#FAF8F4";
 const INK = "#14130F";
 const INK_2 = "rgba(20, 19, 15, 0.7)";
 const ACCENT = "#1FA7EE";
 
-async function loadFont(family: string, weight: number, italic = false) {
-  const variant = italic ? `ital,wght@1,${weight}` : `wght@${weight}`;
+async function loadFont(family: string, weight: number) {
   const cssRes = await fetch(
-    `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, "+")}:${variant}&display=swap`,
+    `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, "+")}:wght@${weight}&display=swap`,
     { headers: { "User-Agent": "Mozilla/5.0" } }
   );
   const css = await cssRes.text();
@@ -26,13 +25,11 @@ async function loadFont(family: string, weight: number, italic = false) {
 }
 
 export default async function OpengraphImage() {
-  const [interRegular, interMedium, instrumentItalic, logoBuf] =
-    await Promise.all([
-      loadFont("Inter", 400),
-      loadFont("Inter", 500),
-      loadFont("Instrument Serif", 400, true),
-      readFile(join(process.cwd(), "public/assets/webcheer-logo.png")),
-    ]);
+  const [tightRegular, tightBold, logoBuf] = await Promise.all([
+    loadFont("Inter Tight", 400),
+    loadFont("Inter Tight", 700),
+    readFile(join(process.cwd(), "public/assets/webcheer-wordmark.png")),
+  ]);
   const logoSrc = `data:image/png;base64,${logoBuf.toString("base64")}`;
 
   return new ImageResponse(
@@ -45,24 +42,22 @@ export default async function OpengraphImage() {
           flexDirection: "column",
           background: BG,
           padding: "64px 72px",
-          fontFamily: "Inter",
+          fontFamily: "Inter Tight",
           color: INK,
         }}
       >
-        {/* Top: wordmark */}
         <div style={{ display: "flex", alignItems: "center" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={logoSrc} alt="WebCheer" height={56} />
+          <img src={logoSrc} alt="WebCheer." height={56} />
         </div>
 
-        {/* Center: headline + subhead */}
         <div
           style={{
             flex: 1,
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
-            gap: 32,
+            gap: 28,
             maxWidth: 980,
           }}
         >
@@ -70,56 +65,29 @@ export default async function OpengraphImage() {
             style={{
               display: "flex",
               flexDirection: "column",
-              fontSize: 104,
-              lineHeight: 1.02,
-              letterSpacing: -2.8,
-              fontWeight: 500,
-              gap: 6,
+              fontFamily: "Inter Tight",
+              fontSize: 84,
+              lineHeight: 0.94,
+              letterSpacing: -3.2,
+              fontWeight: 700,
             }}
           >
-            <div style={{ display: "flex" }}>Websites that</div>
-            <div style={{ display: "flex", alignItems: "baseline", gap: 22 }}>
-              <span style={{ display: "flex" }}>work for</span>
-              <span
-                style={{
-                  display: "flex",
-                  fontFamily: "Instrument Serif",
-                  fontStyle: "italic",
-                  fontWeight: 400,
-                  color: ACCENT,
-                  letterSpacing: -2.4,
-                }}
-              >
-                everyone.
-              </span>
+            <div style={{ display: "flex" }}>More booked jobs</div>
+            <div style={{ display: "flex", alignItems: "baseline" }}>
+              <span style={{ display: "flex" }}>for local crews</span>
+              <span style={{ display: "flex", color: ACCENT }}>.</span>
             </div>
           </div>
           <div
             style={{
               display: "flex",
-              flexWrap: "wrap",
               fontSize: 28,
               lineHeight: 1.35,
               color: INK_2,
               maxWidth: 820,
             }}
           >
-            <span style={{ display: "flex" }}>
-              Modern website redesigns and&nbsp;
-            </span>
-            <span
-              style={{
-                display: "flex",
-                fontFamily: "Instrument Serif",
-                fontStyle: "italic",
-                color: INK,
-              }}
-            >
-              WCAG 2.1 AA
-            </span>
-            <span style={{ display: "flex" }}>
-              &nbsp;accessibility for small businesses.
-            </span>
+            Websites, reels, Meta ads, and a one-day AI install
           </div>
         </div>
       </div>
@@ -127,14 +95,8 @@ export default async function OpengraphImage() {
     {
       ...size,
       fonts: [
-        { name: "Inter", data: interRegular, weight: 400, style: "normal" },
-        { name: "Inter", data: interMedium, weight: 500, style: "normal" },
-        {
-          name: "Instrument Serif",
-          data: instrumentItalic,
-          weight: 400,
-          style: "italic",
-        },
+        { name: "Inter Tight", data: tightRegular, weight: 400, style: "normal" },
+        { name: "Inter Tight", data: tightBold, weight: 700, style: "normal" },
       ],
     }
   );

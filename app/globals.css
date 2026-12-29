@@ -86,7 +86,7 @@ ul { list-style: none; }
 .nav {
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 80;
   background: rgba(241, 236, 227, 0.86);
   backdrop-filter: saturate(140%) blur(12px);
   -webkit-backdrop-filter: saturate(140%) blur(12px);
@@ -157,11 +157,6 @@ ul { list-style: none; }
   text-transform: none;
   color: var(--ink-3);
 }
-@media (max-width: 860px) {
-  .nav-links, .nav-talk-label, .nav-talk .btn { display: none; }
-  .nav-toggle { display: inline-flex; }
-}
-
 .nav-toggle {
   display: none;
   margin-left: auto;
@@ -189,10 +184,21 @@ ul { list-style: none; }
 .nav-toggle.is-open .nav-toggle-bar:first-child { transform: translateY(3.25px) rotate(45deg); }
 .nav-toggle.is-open .nav-toggle-bar:last-child { transform: translateY(-3.25px) rotate(-45deg); }
 
+@media (max-width: 860px) {
+  .nav-links, .nav-talk-label, .nav-talk .btn { display: none; }
+  .nav-toggle { display: inline-flex; }
+}
+
+html.menu-open chat-widget,
+html.menu-open #lc_text-widget,
+html.menu-open .lc_text-widget {
+  display: none !important;
+}
+
 .mobile-drawer {
   position: fixed;
   inset: 0;
-  z-index: 49;
+  z-index: 70;
   background: var(--bg);
   padding: 110px 28px 36px;
   display: flex;
@@ -214,11 +220,12 @@ ul { list-style: none; }
 }
 .mobile-drawer-links a {
   font-family: var(--font-instrument), serif;
-  font-size: 44px;
+  font-style: normal;
+  font-size: 40px;
   line-height: 1.05;
   letter-spacing: -0.02em;
   color: var(--ink);
-  padding: 8px 0;
+  padding: 12px 0;
   border-bottom: 1px solid var(--line);
 }
 .mobile-drawer-links a:last-child { border-bottom: 0; }
@@ -232,7 +239,7 @@ ul { list-style: none; }
 }
 .mobile-drawer-email {
   font-family: var(--font-instrument), serif;
-  font-style: italic;
+  font-style: normal;
   font-size: 22px;
   color: var(--ink-2);
   text-decoration: underline;
@@ -3594,7 +3601,13 @@ footer {
   text-wrap: balance;
   max-width: 640px;
 }
-.foot-statement em { font-style: italic; color: var(--accent); }
+.foot-statement em { font-style: normal; color: var(--accent); }
+
+.foot-logo {
+  width: 168px;
+  height: auto;
+  margin-bottom: 20px;
+}
 
 .foot-talk-right {
   display: flex;
@@ -3610,7 +3623,7 @@ footer {
 
 .foot-email {
   font-family: var(--font-instrument), serif;
-  font-style: italic;
+  font-style: normal;
   font-size: clamp(20px, 2.4vw, 28px);
   color: var(--ink);
   text-decoration: underline;

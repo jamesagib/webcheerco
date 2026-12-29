@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Instrument_Serif } from "next/font/google";
+import { Inter, Inter_Tight, Instrument_Serif } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 
@@ -18,15 +18,22 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-tight",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://webcheer.co"),
-  title: "WebCheer — Websites that work for everyone",
+  title: "WebCheer. Websites, ads, and content for local crews",
   description:
-    "WebCheer rebuilds small-business websites overnight, free to see. Fast, mobile-friendly and built to WCAG 2.1 AA. Keep it for $100 a month with no upfront cost.",
+    "WebCheer builds websites, social content, Meta ads, and a one-day AI office install for local service businesses in Southern California.",
   openGraph: {
-    title: "WebCheer — Websites that work for everyone",
+    title: "WebCheer. Websites, ads, and content for local crews",
     description:
-      "Website redesigns and ADA accessibility for small businesses. Based in Southern California, working everywhere.",
+      "A Yorba Linda studio for contractors, remodelers, and home services in Orange County, LA, and the Inland Empire.",
     url: "https://webcheer.co",
     siteName: "WebCheer",
     type: "website",
@@ -34,9 +41,9 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     creator: "@agibjames",
-    title: "WebCheer — Websites that work for everyone",
+    title: "WebCheer. Websites, ads, and content for local crews",
     description:
-      "Website redesigns and ADA accessibility for small businesses.",
+      "Websites, social, Meta ads, and AI for local crews in Southern California.",
   },
 };
 
@@ -48,7 +55,7 @@ const jsonLd = {
       "@id": "https://webcheer.co/#org",
       name: "WebCheer",
       url: "https://webcheer.co",
-      logo: "https://webcheer.co/assets/webcheer-logo.png",
+      logo: "https://webcheer.co/assets/webcheer-wordmark.png",
       email: "jagib07@gmail.com",
       telephone: "+1-714-299-9258",
       sameAs: ["https://instagram.com/webcheer.media"],
@@ -58,10 +65,15 @@ const jsonLd = {
       "@id": "https://webcheer.co/#service",
       name: "WebCheer",
       description:
-        "Modern, accessible website redesigns and WCAG 2.1 AA accessibility for small businesses.",
+        "Websites, social content, Meta ads, and a one-day AI office install for local service businesses.",
       url: "https://webcheer.co",
-      areaServed: "United States",
-      serviceType: ["Website redesign", "ADA accessibility", "WCAG 2.1 AA audit"],
+      areaServed: ["Orange County", "Los Angeles", "Inland Empire"],
+      serviceType: [
+        "Website design",
+        "Social media and short-form content",
+        "Meta ads",
+        "AI office install",
+      ],
       provider: { "@id": "https://webcheer.co/#org" },
       address: {
         "@type": "PostalAddress",
@@ -81,7 +93,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${instrumentSerif.variable}`}>
+    <html lang="en" className={`${inter.variable} ${instrumentSerif.variable} ${interTight.variable}`}>
       <body>
         <script
           type="application/ld+json"
