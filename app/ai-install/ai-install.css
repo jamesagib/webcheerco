@@ -17,25 +17,27 @@ body:has(.ai-page) .lc_text-widget {
 }
 
 .ai-hero {
-  padding: 56px 0 24px;
-  text-align: center;
+  padding: 48px 0 56px;
 }
 
-.ai-hero .home-kicker {
-  justify-content: center;
+.ai-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 40px;
+  align-items: center;
 }
 
 .ai-h1 {
-  margin: 0 auto 20px;
+  margin: 0 0 20px;
   max-width: 12ch;
-  font-size: clamp(48px, 8vw, 96px);
+  font-size: clamp(48px, 7vw, 84px);
   line-height: 0.9;
   letter-spacing: -0.06em;
   font-weight: 700;
 }
 
 .ai-lede {
-  margin: 0 auto 28px;
+  margin: 0 0 28px;
   max-width: 34ch;
   font-size: 20px;
   line-height: 1.4;
@@ -45,9 +47,27 @@ body:has(.ai-page) .lc_text-widget {
 .ai-hero-actions {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 20px;
   flex-wrap: wrap;
+}
+
+.ai-hero-visual {
+  position: relative;
+  min-height: 520px;
+}
+
+.ai-hero-photo {
+  display: block;
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  border-radius: 28px;
+}
+
+.ai-hero-phone {
+  position: absolute;
+  left: -28px;
+  bottom: -24px;
 }
 
 .ai-price-note {
@@ -73,7 +93,7 @@ body:has(.ai-page) .lc_text-widget {
   font-weight: 700;
 }
 
-.ai-card-grid,
+.ai-phone-grid,
 .ai-bonus-list,
 .ai-price-grid {
   display: grid;
@@ -83,11 +103,11 @@ body:has(.ai-page) .lc_text-widget {
   padding: 0;
 }
 
-.ai-card-grid {
+.ai-phone-grid {
   grid-template-columns: repeat(4, 1fr);
 }
 
-.ai-card-grid li,
+.ai-phone-grid li,
 .ai-bonus-list li,
 .ai-price-card,
 .ai-side-card,
@@ -98,13 +118,19 @@ body:has(.ai-page) .lc_text-widget {
   border-radius: 28px;
 }
 
-.ai-card-grid li,
+.ai-phone-grid li,
 .ai-side-card,
 .ai-price-card {
   padding: 24px;
 }
 
-.ai-card-grid h3,
+.ai-phone-grid li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
 .ai-side-card h3,
 .ai-timeline h3 {
   margin: 0 0 8px;
@@ -114,7 +140,7 @@ body:has(.ai-page) .lc_text-widget {
   font-weight: 700;
 }
 
-.ai-card-grid p,
+.ai-phone-grid > li > p,
 .ai-side-card p,
 .ai-timeline p,
 .ai-price-card p,
@@ -126,11 +152,125 @@ body:has(.ai-page) .lc_text-widget {
   line-height: 1.4;
 }
 
-.ai-card-grid p {
+.ai-phone-grid > li > p {
   color: var(--home-ink);
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.04em;
+  text-align: center;
+}
+
+.ai-phone {
+  margin: 0;
+  width: 220px;
+}
+
+.ai-phone-shell {
+  position: relative;
+  height: 440px;
+  padding: 12px;
+  border-radius: 36px;
+  background: #1a1916;
+  box-shadow: 0 16px 32px rgba(18, 17, 14, 0.12);
+}
+
+.ai-phone-island {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: 72px;
+  height: 18px;
+  border-radius: 999px;
+  background: #0d0c0a;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+.ai-phone-screen {
+  height: 100%;
+  padding: 40px 12px 16px;
+  border-radius: 26px;
+  background: #f7f5f1;
+  overflow: hidden;
+  text-align: left;
+}
+
+.ai-phone figcaption {
+  margin-top: 8px;
+  color: var(--home-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.ai-phone-app,
+.ai-phone-meta,
+.ai-brief-label {
+  margin: 0;
+  color: var(--home-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ai-phone-who {
+  margin: 4px 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.ai-bubble {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.ai-bubble.is-in {
+  background: #e7e3db;
+  color: var(--home-ink);
+}
+
+.ai-bubble.is-out {
+  background: #1fa7ee;
+  color: #12110e;
+}
+
+.ai-bubble.is-link {
+  display: inline-block;
+  font-weight: 700;
+}
+
+.ai-brief-label {
+  margin: 10px 0 4px;
+}
+
+.ai-brief-row {
+  margin: 0 0 4px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.ai-setup-photo {
+  display: block;
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  border-radius: 24px;
+}
+
+.ai-story {
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--home-ink);
+  aspect-ratio: 16 / 9;
+}
+
+.ai-story-media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 .ai-bonus-list {
@@ -306,13 +446,31 @@ body:has(.ai-page) .lc_text-widget {
 }
 
 @media (max-width: 1100px) {
-  .ai-card-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
+  .ai-hero-grid,
   .ai-price-grid,
   .ai-book-grid {
     grid-template-columns: 1fr;
+  }
+
+  .ai-phone-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ai-hero-visual {
+    min-height: 0;
+  }
+
+  .ai-hero-photo {
+    height: 360px;
+  }
+
+  .ai-hero-phone {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    display: flex;
+    justify-content: center;
+    margin-top: -72px;
   }
 }
 
@@ -351,9 +509,13 @@ body:has(.ai-page) .lc_text-widget {
     justify-content: space-between;
   }
 
-  .ai-card-grid,
+  .ai-phone-grid,
   .ai-bonus-list {
     grid-template-columns: 1fr;
+  }
+
+  .ai-setup-photo {
+    height: 280px;
   }
 
   .ai-section {

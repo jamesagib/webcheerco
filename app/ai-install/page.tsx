@@ -1,9 +1,19 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
 import { BookingEmbed } from "./BookingEmbed";
 import { FitCheck } from "./FitCheck";
 import { HideChatWidget } from "./HideChatWidget";
+import {
+  BriefingScreen,
+  FollowUpScreen,
+  LeadReplyScreen,
+  MissedCallScreen,
+  PhoneMock,
+} from "./PhoneMock";
+
+import { TestimonialSlot } from "./TestimonialSlot";
 import "../home.css";
 import "./ai-install.css";
 
@@ -43,11 +53,27 @@ const ArrowGlyph = () => (
   </svg>
 );
 
+// Photos: Curtis Adams on Pexels, free license.
+// Kitchen: https://www.pexels.com/photo/modern-kitchen-with-white-cabinets-and-island-36777500/
+// Bath: https://www.pexels.com/photo/empty-interior-of-a-modern-bathroom-18041811/
+
 const DOES = [
-  "Instant replies to new leads and missed calls",
-  "Follow-ups on unsigned quotes",
-  "A 7 AM daily briefing",
-  "Set up and tested live at your desk with your team",
+  {
+    caption: "Instant replies to new leads and missed calls",
+    screen: "missed" as const,
+  },
+  {
+    caption: "Follow-ups on unsigned quotes",
+    screen: "follow" as const,
+  },
+  {
+    caption: "A 7 AM daily briefing",
+    screen: "brief" as const,
+  },
+  {
+    caption: "Set up and tested live at your desk with your team",
+    screen: null,
+  },
 ];
 
 const BONUSES = [
@@ -69,6 +95,16 @@ const TIMELINE = [
   { title: "Day 30 callback check", line: "" },
 ];
 
+function DoesScreen({
+  screen,
+}: {
+  screen: Exclude<(typeof DOES)[number]["screen"], null>;
+}) {
+  if (screen === "follow") return <FollowUpScreen />;
+  if (screen === "brief") return <BriefingScreen />;
+  return <MissedCallScreen />;
+}
+
 export default function AiInstallPage() {
   return (
     <div className="home ai-page">
@@ -85,31 +121,48 @@ export default function AiInstallPage() {
 
       <main id="main">
         <section className="ai-hero" aria-labelledby="hero-title">
-          <div className="wrap">
-            <p className="home-kicker">
-              For kitchen and bath remodelers in Orange County, LA and the
-              Inland Empire
-            </p>
-            <h1 className="ai-h1" id="hero-title">
-              AI office install
-              <br />
-              in one day
-              <span className="home-period" aria-hidden="true">
-                .
-              </span>
-            </h1>
-            <p className="ai-lede">
-              James comes to your office and sets up an AI office assistant on
-              your phone and computer in one day
-            </p>
-            <div className="ai-hero-actions">
-              <a href="#book" className="btn">
-                Book a 15-min fit call
-                <span className="arrow" aria-hidden="true">
-                  <ArrowGlyph />
+          <div className="wrap ai-hero-grid">
+            <div className="ai-hero-copy">
+              <p className="home-kicker">
+                For kitchen and bath remodelers in Orange County, LA and the
+                Inland Empire
+              </p>
+              <h1 className="ai-h1" id="hero-title">
+                AI office install
+                <br />
+                in one day
+                <span className="home-period" aria-hidden="true">
+                  .
                 </span>
-              </a>
-              <p className="ai-price-note">$4,000 flat</p>
+              </h1>
+              <p className="ai-lede">
+                James comes to your office and sets up an AI office assistant on
+                your phone and computer in one day
+              </p>
+              <div className="ai-hero-actions">
+                <a href="#book" className="btn">
+                  Book a 15-min fit call
+                  <span className="arrow" aria-hidden="true">
+                    <ArrowGlyph />
+                  </span>
+                </a>
+                <p className="ai-price-note">$4,000 flat</p>
+              </div>
+            </div>
+            <div className="ai-hero-visual">
+              <Image
+                src="/ai-install/kitchen.webp"
+                alt="Finished kitchen remodel"
+                width={1600}
+                height={1068}
+                className="ai-hero-photo"
+                priority
+              />
+              <div className="ai-hero-phone">
+                <PhoneMock label="Example screen">
+                  <LeadReplyScreen />
+                </PhoneMock>
+              </div>
             </div>
           </div>
         </section>
@@ -119,10 +172,23 @@ export default function AiInstallPage() {
             <div className="ai-section-head">
               <h2 id="does-title">What it does</h2>
             </div>
-            <ul className="ai-card-grid">
+            <ul className="ai-phone-grid">
               {DOES.map((item) => (
-                <li key={item}>
-                  <p>{item}</p>
+                <li key={item.caption}>
+                  {item.screen ? (
+                    <PhoneMock label="Example screen">
+                      <DoesScreen screen={item.screen} />
+                    </PhoneMock>
+                  ) : (
+                    <Image
+                      src="/ai-install/bath.webp"
+                      alt="Finished bath remodel"
+                      width={1400}
+                      height={934}
+                      className="ai-setup-photo"
+                    />
+                  )}
+                  <p>{item.caption}</p>
                 </li>
               ))}
             </ul>
@@ -162,6 +228,8 @@ export default function AiInstallPage() {
             </ul>
           </div>
         </section>
+
+        <TestimonialSlot />
 
         <section className="ai-section" id="price" aria-labelledby="price-title">
           <div className="wrap">
