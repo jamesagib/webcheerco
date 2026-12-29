@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { HomeAnimations } from "./HomeAnimations";
@@ -6,6 +7,38 @@ import { SiteFooter } from "./SiteFooter";
 import { HomeBooking } from "./home/HomeBooking";
 import { work } from "./home/work";
 import "./home.css";
+
+const title = "WebCheer. Websites, ads, and content for local crews";
+const description =
+  "WebCheer builds websites, social content, Meta ads, and a one-day AI office install for local service businesses in Southern California.";
+const ogImage = "https://webcheer.co/opengraph-image";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    url: "https://webcheer.co",
+    siteName: "WebCheer",
+    type: "website",
+    images: [
+      {
+        url: ogImage,
+        width: 1200,
+        height: 630,
+        alt: "More booked jobs for local crews.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    creator: "@agibjames",
+    title,
+    description,
+    images: [ogImage],
+  },
+};
 
 const ArrowGlyph = () => (
   <svg
@@ -133,7 +166,7 @@ export default function Home() {
                 >
                   <Image
                     src={item.image}
-                    alt={`${item.name} website`}
+                    alt={item.alt}
                     width={1440}
                     height={900}
                     sizes="(max-width: 900px) 78vw, 30vw"
@@ -192,7 +225,7 @@ export default function Home() {
             <div className="home-section-head reveal">
               <div>
                 <p className="home-kicker">Work</p>
-                <h2>Sites we built</h2>
+                <h2>Recent work</h2>
               </div>
               <p className="home-section-note">Open a live site</p>
             </div>
@@ -203,7 +236,7 @@ export default function Home() {
                     <span className="home-work-shot">
                       <Image
                         src={item.image}
-                        alt={`${item.name} website`}
+                        alt={item.alt}
                         width={1440}
                         height={900}
                         sizes="(max-width: 900px) 100vw, 30vw"
